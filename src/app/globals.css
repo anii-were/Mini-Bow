@@ -1,0 +1,773 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Mini Bow palette ─────────────────────────────── */
+  --color-blush: #f5b0cd;
+  --color-blush-soft: #ffd7e9;
+  --color-blush-deep: #ef93ba;
+  --color-bg: #fff0f5;
+  --color-cream: #fffaf6;
+  --color-card: #ffffff;
+  --color-secondary: #e8ddd4;
+  --color-pink: #d98ba8;
+  --color-pink-dark: #b86b89;
+  --color-pink-deep: #9c5a72;
+  --color-gold: #d4af70;
+  --color-gold-soft: #f3e3c0;
+  --color-ink: #6b4456;
+  --color-ink-soft: #a07689;
+  --color-peach: #ffd9c9;
+  --color-mint: #bfe3cf;
+
+  /* ── Chunky pop shadows ───────────────────────────── */
+  --shadow-pop: 0 6px 0 rgba(184, 107, 137, 0.14), 0 14px 28px -10px rgba(184, 107, 137, 0.28);
+  --shadow-pop-lg: 0 14px 0 rgba(184, 107, 137, 0.12), 0 28px 48px -16px rgba(156, 90, 114, 0.35);
+  --shadow-sticker: 0 8px 16px -6px rgba(156, 90, 114, 0.35);
+  --shadow-card: 0 10px 30px -12px rgba(184, 107, 137, 0.25);
+
+  /* ── Playful animations ───────────────────────────── */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-float-rev: float-rev 7s ease-in-out infinite;
+  --animate-twinkle: twinkle 2.6s ease-in-out infinite;
+  --animate-wiggle: wiggle 2.4s ease-in-out infinite;
+  --animate-heartbeat: heartbeat 1.6s ease-in-out infinite;
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-bounce-soft: bounce-soft 2.4s ease-in-out infinite;
+  --animate-blob: blob 14s ease-in-out infinite;
+  --animate-spin-slow: spin 14s linear infinite;
+  --animate-shimmer: shimmer 2.2s linear infinite;
+  --animate-marquee-rev: marquee-rev 30s linear infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
+    50% { transform: translateY(-16px) rotate(var(--tilt, 0deg)); }
+  }
+  @keyframes float-rev {
+    0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
+    50% { transform: translateY(14px) rotate(var(--tilt, 0deg)); }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.7) rotate(-8deg); }
+    50% { opacity: 1; transform: scale(1.1) rotate(8deg); }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.25); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.18); }
+    56% { transform: scale(1); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes marquee-rev {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes bounce-soft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes blob {
+    0%, 100% { border-radius: 58% 42% 55% 45% / 50% 55% 45% 50%; }
+    33% { border-radius: 45% 55% 48% 52% / 60% 45% 55% 40%; }
+    66% { border-radius: 55% 45% 60% 40% / 45% 60% 40% 55%; }
+  }
+  @keyframes shimmer {
+    from { background-position: 200% center; }
+    to { background-position: -200% center; }
+  }
+  @keyframes sparkle-fly {
+    from { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 1; }
+    to { transform: translate(var(--dx), var(--dy)) scale(1.2) rotate(180deg); opacity: 0; }
+  }
+}
+
+/* Fonts reference next/font CSS variables */
+@theme inline {
+  --font-sans: var(--font-nunito);
+  --font-display: var(--font-fredoka);
+}
+
+/* ── Base ───────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  font-size: 18px;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-blush);
+  color: var(--color-pink-deep);
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--color-blush), var(--color-pink));
+  border-radius: 999px;
+  border: 3px solid var(--color-bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(var(--color-blush-deep), var(--color-pink-dark));
+}
+
+/* Hide horizontal scrollbar on category strips */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Reusable gradient helpers ──────────────────────── */.bg-grad-blush {
+  background: linear-gradient(135deg, #f7b8d4 0%, #ffc9ad 48%, #ffe6c9 100%);
+}
+.bg-grad-blush-soft {
+  background: linear-gradient(135deg, #ffd7e9 0%, #ffebf2 55%, #fff6f8 100%);
+}
+.bg-grad-button {
+  background: linear-gradient(135deg, #e29bb8 0%, #d98ba8 55%, #cf84a2 100%);
+}
+.bg-grad-button-dark {
+  background: linear-gradient(135deg, #c77f9d 0%, #b86b89 60%, #a95c7a 100%);
+}
+.bg-grad-gold {
+  background: linear-gradient(135deg, #eacf95 0%, #d4af70 100%);
+}
+.bg-grad-mint {
+  background: linear-gradient(135deg, #d9efe2 0%, #bfe3cf 100%);
+}
+.bg-grad-peach {
+  background: linear-gradient(135deg, #ffd9c9 0%, #ffb99a 100%);
+}
+.bg-grad-card {
+  background: linear-gradient(180deg, #ffffff 0%, #fff4ef 100%);
+}
+
+/* ── Cute helpers ───────────────────────────────────── */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--color-pink-dark);
+}
+
+.dashed-card {
+  border: 2px dashed var(--color-blush);
+}
+
+/* ── Scroll reveal ──────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px) scale(0.985);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Cursor glow + sparkle bursts ───────────────────── */
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 320px;
+  height: 320px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(248, 200, 220, 0.34) 0%, transparent 62%);
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 0.3s ease;
+}
+@media (pointer: coarse) {
+  .cursor-glow {
+    display: none;
+  }
+}
+
+.sparkle-burst {
+  position: fixed;
+  font-size: 13px;
+  pointer-events: none;
+  z-index: 70;
+  animation: sparkle-fly 0.7s ease-out forwards;
+}
+
+.toast-pop {
+  animation: toast-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── Toast countdown + exit ─────────────────────────── */
+.toast-timer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-pink), var(--color-gold));
+  animation: toast-timer 2.2s linear forwards;
+}
+@keyframes toast-timer {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+.toast-out {
+  animation: toast-out 0.3s ease-in forwards;
+}
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.9);
+  }
+}
+
+/* ── Squishy interactive base ───────────────────────── */
+.squish {
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.squish:hover {
+  transform: scale(1.06) rotate(-1deg);
+}
+.squish:active {
+  transform: scale(0.94);
+}
+
+/* ── Game-style chunky button ───────────────────────── */
+.btn-pop {
+  position: relative;
+  transition:
+    transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.16s ease,
+    filter 0.2s ease;
+}
+.btn-pop:hover {
+  transform: translateY(-3px) scale(1.03);
+  filter: brightness(1.04);
+}
+.btn-pop:active {
+  transform: translateY(2px) scale(0.97);
+}
+
+/* ── Lenis smooth scroll ────────────────────────────── */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ── Pop-game entrance animations ───────────────────── */
+.animate-pop-in {
+  animation: pop-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.animate-bounce-in {
+  animation: bounce-in 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.7);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes bounce-in {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.5);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Animated gradients ─────────────────────────────── */
+.bg-animated {
+  background: linear-gradient(120deg, #f8c8dc, #ffd9c9, #f3e3c0, #d9efe2, #ffd9c9);
+  background-size: 350% 350%;
+  animation: gradient-shift 12s ease infinite;
+}
+.bg-animated-deep {
+  background: linear-gradient(120deg, #c77f9d, #b86b89, #cf84a2, #a95c7a, #c77f9d);
+  background-size: 350% 350%;
+  animation: gradient-shift 12s ease infinite;
+}
+.blob-animated {
+  background: linear-gradient(120deg, #f8c8dc, #ffd9c9, #f3e3c0, #d9efe2, #ffd9c9);
+  background-size: 350% 350%;
+  animation:
+    blob 14s ease-in-out infinite,
+    gradient-shift 12s ease infinite;
+}
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* ── Shimmering gradient text ───────────────────────── */
+.text-shimmer {
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 3.5s linear infinite;
+}
+
+/* ── Glow pulse (badges / dots) ─────────────────────── */
+.animate-glow-pulse {
+  animation: glow-pulse 2.2s ease-in-out infinite;
+}
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(216, 139, 168, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 14px rgba(216, 139, 168, 0);
+  }
+}
+
+/* ── Hover shine sweep ──────────────────────────────── */
+.shine-hover {
+  position: relative;
+  overflow: hidden;
+}
+.shine-hover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  pointer-events: none;
+}
+.shine-hover:hover::before {
+  animation: shine-sweep 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes shine-sweep {
+  from {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  to {
+    transform: translateX(400%) skewX(-18deg);
+  }
+}
+
+/* ── Hover wobble (emojis) ──────────────────────────── */
+.hover-wobble {
+  display: inline-block;
+}
+.hover-wobble:hover {
+  animation: wobble-hover 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes wobble-hover {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  30% {
+    transform: rotate(-12deg) scale(1.12);
+  }
+  60% {
+    transform: rotate(10deg) scale(1.18);
+  }
+}
+
+/* ── Bouncy hover lift ──────────────────────────────── */
+.hover-lift {
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+
+/* ── Pause looping animations on hover ──────────────── */
+.pause-on-hover:hover {
+  animation-play-state: paused;
+}
+
+/* ── Cursor sparkle trail ───────────────────────────── */
+.cursor-trail {
+  position: fixed;
+  font-size: 12px;
+  pointer-events: none;
+  z-index: 70;
+  animation: trail-pop 1.5s ease-out forwards;
+}
+@keyframes trail-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+    transform: scale(1) rotate(12deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.6) translateY(-18px) rotate(-20deg);
+  }
+}
+
+/* ── Ambient floating sparkles ──────────────────────── */
+.ambient-sparkle {
+  position: fixed;
+  bottom: -24px;
+  pointer-events: none;
+  z-index: 3;
+  animation: sparkle-rise linear infinite;
+}
+@keyframes sparkle-rise {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(0.6);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-105vh) rotate(240deg) scale(1.05);
+    opacity: 0;
+  }
+}
+
+/* ── Editorial display type (Miniso-style) ──────────── */
+.display-editorial {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.word-reveal {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.word-reveal > span {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: word-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes word-rise {
+  to {
+    transform: translateY(0);
+  }
+}
+
+.ticker-dot {
+  color: var(--color-gold);
+}
+
+/* ── Miniso-style statement marquee block ───────────── */
+.statement-ticker {
+  overflow: hidden;
+}
+.statement-ticker .animate-marquee {
+  animation-duration: 36s;
+}
+
+/* ── Seamless 3-copy marquee (loops exactly ⅓) ──────── */
+.marquee-3 {
+  animation: marquee-3 28s linear infinite;
+}
+.marquee-3-rev {
+  animation: marquee-3-rev 30s linear infinite;
+}
+@keyframes marquee-3 {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-33.333333%);
+  }
+}
+@keyframes marquee-3-rev {
+  from {
+    transform: translateX(-33.333333%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* ── Big editorial statement (stacked words) ────────── */
+.editorial-stack .line {
+  display: block;
+}
+.editorial-stack .line.outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--color-pink-deep);
+}
+.editorial-stack .line.gold {
+  color: var(--color-gold);
+}
+.editorial-stack .line.pink {
+  color: var(--color-pink-dark);
+}
+
+/* ── Category ticker pills (Miniso-style) ───────────── */
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-blush);
+  background: rgba(255, 255, 255, 0.85);
+  padding: 0.5rem 1.25rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-pink-deep);
+  box-shadow: var(--shadow-sticker);
+  white-space: nowrap;
+  transition:
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+.category-pill:hover {
+  transform: translateY(-3px);
+  background: #fff;
+  box-shadow: var(--shadow-pop);
+}
+
+/* ── Reduced motion ─────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Scrapbook / collage textures ───────────────────── */
+.bg-dot-hearts {
+  background-image:
+    radial-gradient(rgba(216, 139, 168, 0.16) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
+}
+.bg-dot-gold {
+  background-image:
+    radial-gradient(rgba(212, 175, 112, 0.18) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+.bg-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.55) 0 12px,
+    transparent 12px 24px
+  );
+}
+
+/* ── Washi tape sticker ─────────────────────────────── */
+.washi-tape {
+  position: absolute;
+  top: -0.9rem;
+  left: 50%;
+  width: 6.5rem;
+  height: 1.75rem;
+  transform: translateX(-50%) rotate(-4deg);
+  border-left: 2px dashed rgba(255, 255, 255, 0.8);
+  border-right: 2px dashed rgba(255, 255, 255, 0.8);
+  background: linear-gradient(90deg, rgba(247, 227, 186, 0.95), rgba(255, 244, 220, 0.95));
+  box-shadow: 0 6px 12px -6px rgba(156, 90, 114, 0.4);
+  z-index: 2;
+}
+.washi-tape.pink {
+  background: linear-gradient(90deg, rgba(250, 205, 224, 0.95), rgba(255, 226, 238, 0.95));
+}
+.washi-tape.mint {
+  background: linear-gradient(90deg, rgba(196, 229, 211, 0.95), rgba(226, 243, 234, 0.95));
+}
+
+/* ── Rotating circular text badge ───────────────────── */
+.circular-badge {
+  position: absolute;
+  width: 6.5rem;
+  height: 6.5rem;
+  animation: spin 16s linear infinite;
+  filter: drop-shadow(0 6px 10px rgba(156, 90, 114, 0.35));
+}
+.circular-badge svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.circular-badge text {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  fill: var(--color-pink-deep);
+}
+.circular-badge .badge-center {
+  font-size: 22px;
+}
+
+/* ── Opposite-direction marquee band ────────────────── */
+.marquee-band {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  white-space: nowrap;
+}
+.marquee-word {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.marquee-word.outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--color-pink-deep);
+}
+.marquee-word.gold {
+  color: var(--color-gold);
+}
+
+/* ── Miniso-style layout helpers ────────────────────── */
+
+/* Big statement numbers (stats band) */
+.stat-number {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--color-pink-dark) 0%, var(--color-pink) 55%, var(--color-gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Circular category tiles (Miniso-style) */
+.cat-tile {
+  position: relative;
+  border-radius: 9999px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease;
+}
+.cat-tile:hover {
+  transform: translateY(-8px) scale(1.04) rotate(-2deg);
+  box-shadow: var(--shadow-pop-lg);
+}
+.cat-tile .cat-inner {
+  width: 64%;
+  height: 64%;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(4px);
+  box-shadow: var(--shadow-sticker);
+}
+.cat-tile .cat-sparkle {
+  position: absolute;
+  top: 10%;
+  right: 13%;
+  font-size: 1.1rem;
+  color: var(--color-gold);
+}
+
+/* Inner-page hero band (Miniso-style) */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 2px dashed var(--color-blush);
+  background:
+    radial-gradient(circle at 12% 20%, rgba(248, 200, 220, 0.35) 0%, transparent 42%),
+    radial-gradient(circle at 88% 80%, rgba(212, 175, 112, 0.22) 0%, transparent 42%),
+    linear-gradient(180deg, #fff0f5 0%, #fffaf6 100%);
+}
+
+/* Soft alternating band for homepage sections */
+.band-soft {
+  background: linear-gradient(180deg, var(--color-cream) 0%, var(--color-bg) 100%);
+}
+
+/* Price tag look (Miniso-style product pricing) */
+.price-tag {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  border-radius: 999px;
+  background: var(--color-card);
+  box-shadow: var(--shadow-sticker);
+  padding: 0.35rem 0.9rem;
+}
