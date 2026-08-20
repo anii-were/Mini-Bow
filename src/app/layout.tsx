@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fredoka, Nunito } from "next/font/google";
+import { Press_Start_2P, VT323 } from "next/font/google";
 import BackToTop from "@/components/BackToTop";
 import CursorGlow from "@/components/CursorGlow";
 import FloatingSparkles from "@/components/FloatingSparkles";
@@ -10,14 +10,16 @@ import { StoreProvider } from "@/lib/store";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const fredoka = Fredoka({
-  variable: "--font-fredoka",
+const pressStart2P = Press_Start_2P({
+  variable: "--font-press-start-2p",
   subsets: ["latin"],
+  weight: "400",
 });
 
-const nunito = Nunito({
-  variable: "--font-nunito",
+const vt323 = VT323({
+  variable: "--font-vt323",
   subsets: ["latin"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -68,10 +70,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fredoka.variable} ${nunito.variable} font-sans antialiased`}
+      className={`${pressStart2P.variable} ${vt323.variable} font-sans antialiased`}
     >
       <body className="flex min-h-svh flex-col">
         <StoreProvider>
+          <div className="crt-overlay" />
           <CursorGlow />
           <FloatingSparkles />
           <SmoothScroll />

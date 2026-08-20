@@ -35,26 +35,26 @@ export default async function ProductPage({ params }: Props) {
     .slice(0, 4);
 
   return (
-    <div className="bg-grad-blush-soft">
+    <div className="bg-bg">
       {/* breadcrumb */}
       <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
         <nav className="flex flex-wrap items-center gap-2 text-sm font-bold text-ink-soft">
-          <Link href="/" className="transition-colors hover:text-pink-dark">
+          <Link href="/" className="transition-colors hover:text-blush">
             Home
           </Link>
           <span aria-hidden>›</span>
-          <Link href="/shop" className="transition-colors hover:text-pink-dark">
+          <Link href="/shop" className="transition-colors hover:text-blush">
             Shop
           </Link>
           <span aria-hidden>›</span>
           <Link
             href={`/shop?cat=${encodeURIComponent(product.category)}`}
-            className="transition-colors hover:text-pink-dark"
+            className="transition-colors hover:text-blush"
           >
             {product.category}
           </Link>
           <span aria-hidden>›</span>
-          <span className="truncate text-pink-deep">{product.name}</span>
+          <span className="truncate text-blush">{product.name}</span>
         </nav>
       </div>
 
@@ -62,16 +62,16 @@ export default async function ProductPage({ params }: Props) {
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
           {/* art */}
           <Reveal>
-            <div className="shine-hover sticky top-28 rounded-[36px] border border-blush/50 bg-white/70 p-3 shadow-pop-lg transition-transform duration-300 hover:-translate-y-1 hover:shadow-pop-lg">
+            <div className="shine-hover sticky top-28 border-2 border-secondary bg-card p-3 shadow-pop-lg transition-transform duration-300 hover:-translate-y-1 hover:shadow-pop-lg">
               <ProductArt
                 emoji={product.emoji}
                 gradient={product.gradient}
                 image={product.image}
                 size="lg"
-                className="aspect-square w-full rounded-[28px]"
+                className="aspect-square w-full"
               />
               {product.badge && (
-                <span className="animate-wiggle absolute left-6 top-6 z-10 rounded-full bg-grad-gold px-4 py-1.5 text-xs font-extrabold uppercase tracking-wide text-white shadow-sticker">
+                <span className="animate-wiggle absolute left-6 top-6 z-10 bg-gold px-4 py-1.5 text-xs font-extrabold uppercase tracking-wide text-bg shadow-card">
                   {product.badge}
                 </span>
               )}
@@ -81,14 +81,14 @@ export default async function ProductPage({ params }: Props) {
           {/* info */}
           <div className="flex flex-col gap-5">
             <div className="animate-pop-in flex items-center gap-2">
-              <span className="rounded-full bg-blush/50 px-3 py-1 text-xs font-bold uppercase tracking-widest text-pink-deep">
+              <span className="category-pill bg-blush/50 px-3 py-1 text-xs font-bold uppercase tracking-widest text-blush">
                 {product.category}
               </span>
               {product.tags.slice(0, 3).map((t) => (
                 <Link
                   key={t}
                   href={`/shop?tag=${encodeURIComponent(t)}`}
-                  className="rounded-full border border-blush bg-white px-3 py-1 text-xs font-bold text-pink-dark transition-colors hover:bg-blush/30"
+                  className="category-pill border-2 border-secondary bg-card px-3 py-1 text-xs font-bold text-blush transition-colors hover:bg-blush/30"
                 >
                   #{t}
                 </Link>
@@ -96,7 +96,7 @@ export default async function ProductPage({ params }: Props) {
             </div>
 
             <h1
-              className="animate-pop-in font-display text-4xl font-semibold leading-tight text-pink-deep sm:text-5xl"
+              className="animate-pop-in font-display text-4xl font-semibold leading-tight text-blush sm:text-5xl"
               style={{ animationDelay: "70ms" }}
             >
               {product.name}
@@ -132,7 +132,7 @@ export default async function ProductPage({ params }: Props) {
             <ProductBuyPanel product={product} />
 
             <div
-              className="animate-pop-in mt-2 flex items-center gap-2 rounded-2xl bg-blush/25 px-4 py-3 text-sm font-semibold text-pink-deep"
+              className="animate-pop-in mt-2 flex items-center gap-2 bg-blush/25 px-4 py-3 text-sm font-semibold text-blush"
               style={{ animationDelay: "320ms" }}
             >
               <span className="animate-heartbeat inline-block text-lg">💗</span>
@@ -152,7 +152,7 @@ export default async function ProductPage({ params }: Props) {
                 title={
                   <>
                     You may also{" "}
-                    <span className="text-shimmer bg-gradient-to-r from-pink-dark via-pink to-gold bg-clip-text text-transparent">
+                    <span className="text-shimmer text-gold">
                       love
                     </span>
                   </>

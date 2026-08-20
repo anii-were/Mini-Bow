@@ -9,14 +9,14 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <div className="bg-grad-blush-soft">
+    <div className="bg-bg">
       <PageHero
         emoji="🧸"
         eyebrow="Admin"
         title={
           <>
             Welcome{" "}
-            <span className="text-shimmer bg-gradient-to-r from-pink-dark via-pink to-gold bg-clip-text text-transparent">
+            <span className="text-shimmer text-gold">
               back
             </span>
           </>

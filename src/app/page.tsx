@@ -133,24 +133,24 @@ export default async function Home() {
   return (
     <>
       {/* ───────────── HERO ───────────── */}
-      <section className="bg-grad-blush relative overflow-hidden">
+      <section className="bg-blush relative overflow-hidden">
         {/* decorative blobs */}
-        <div className="animate-blob absolute -left-24 top-10 h-72 w-72 bg-white/40 blur-2xl" />
-        <div className="animate-blob absolute -right-20 bottom-0 h-80 w-80 bg-gold-soft/50 blur-3xl" style={{ animationDelay: "3s" }} />
-        <span className="animate-twinkle absolute left-[8%] top-[18%] text-2xl text-pink-dark/60">✦</span>
+        <div className="animate-blob absolute -left-24 top-10 h-72 w-72 bg-white/20 blur-2xl" />
+        <div className="animate-blob absolute -right-20 bottom-0 h-80 w-80 bg-gold/30 blur-3xl" style={{ animationDelay: "3s" }} />
+        <span className="animate-twinkle absolute left-[8%] top-[18%] text-2xl text-ink/60">✦</span>
         <span className="animate-twinkle absolute right-[12%] top-[12%] text-xl text-gold" style={{ animationDelay: "1s" }}>✧</span>
 
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-20">
           {/* copy */}
           <Reveal className="flex flex-col items-start gap-6">
-            <span className="animate-pop-in flex items-center gap-2 rounded-full border border-pink/30 bg-white/70 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-pink-dark shadow-sticker backdrop-blur-sm">
+            <span className="animate-pop-in flex items-center gap-2 border-2 border-secondary bg-card px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-ink shadow-card backdrop-blur-sm">
               🎀 New: Sweet Pea Surprise Box
             </span>
-            <h1 className="display-editorial animate-pop-in text-[16vw] leading-[0.9] text-pink-deep sm:text-8xl lg:text-[6.5rem]">
+            <h1 className="display-editorial animate-pop-in text-[16vw] leading-[0.9] text-ink sm:text-8xl lg:text-[6.5rem]">
               <span className="word-reveal"><span style={{ animationDelay: "80ms" }}>Bows</span></span>{" "}
               <span className="word-reveal"><span style={{ animationDelay: "200ms" }}>for</span></span>{" "}
               <span className="word-reveal"><span className="text-outline">every</span></span>{" "}
-              <span className="word-reveal"><span className="text-shimmer bg-gradient-to-r from-pink-dark via-pink to-gold bg-clip-text text-transparent" style={{ animationDelay: "320ms" }}>mood</span></span>
+              <span className="word-reveal"><span className="text-shimmer text-gold" style={{ animationDelay: "320ms" }}>mood</span></span>
             </h1>
             <p
               className="animate-pop-in max-w-md text-lg leading-relaxed text-ink"
@@ -186,7 +186,7 @@ export default async function Home() {
           {/* floating art */}
           <Reveal delay={150} className="relative mx-auto h-[400px] w-full max-w-md sm:h-[470px]">
             {/* dashed ring */}
-            <div className="dashed-card absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60 sm:h-[360px] sm:w-[360px]" />
+            <div className="dashed-card absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 opacity-60 sm:h-[360px] sm:w-[360px]" />
 
             {/* main bow blob */}
             <div className="blob-animated absolute left-1/2 top-1/2 flex h-[240px] w-[240px] -translate-x-1/2 -translate-y-1/2 items-center justify-center shadow-pop-lg sm:h-[300px] sm:w-[300px]">
@@ -210,17 +210,17 @@ export default async function Home() {
             </div>
 
             {/* floating stickers */}
-            <div className="animate-float-slow absolute -right-2 top-4 -rotate-6 rounded-2xl bg-grad-gold px-4 py-2 font-display text-sm font-semibold text-white shadow-sticker">
+            <div className="animate-float-slow absolute -right-2 top-4 -rotate-6 bg-gold px-4 py-2 font-display text-sm font-semibold text-bg shadow-card">
               ✨ New drop
             </div>
-            <div className="animate-float-rev absolute -left-2 bottom-10 rotate-3 rounded-2xl bg-white px-4 py-2.5 text-sm font-bold text-pink-dark shadow-sticker">
+            <div className="animate-float-rev absolute -left-2 bottom-10 rotate-3 bg-card px-4 py-2.5 text-sm font-bold text-blush shadow-card">
               💖 Handmade with love
             </div>
-            <div className="animate-float absolute -right-1 bottom-24 flex -rotate-3 items-center gap-1.5 rounded-2xl bg-white px-3.5 py-2 text-xs font-bold text-gold shadow-sticker">
+            <div className="animate-float absolute -right-1 bottom-24 flex -rotate-3 items-center gap-1.5 bg-card px-3.5 py-2 text-xs font-bold text-gold shadow-card">
               ★ 4.9 Loved by our first cuties
             </div>
             <span className="animate-twinkle absolute left-6 top-6 text-xl text-gold">✦</span>
-            <span className="animate-twinkle absolute bottom-2 right-16 text-lg text-pink-dark" style={{ animationDelay: "1.4s" }}>✧</span>
+            <span className="animate-twinkle absolute bottom-2 right-16 text-lg text-blush" style={{ animationDelay: "1.4s" }}>✧</span>
           </Reveal>
         </div>
 
@@ -232,7 +232,7 @@ export default async function Home() {
       </section>
 
       {/* ───────────── MARQUEE ───────────── */}
-      <div className="bg-grad-blush-soft relative z-10 -my-3 rotate-[-1.2deg] border-y border-blush/50 py-3 shadow-card">
+      <div className="bg-bg relative z-10 -my-3 rotate-[-1.2deg] border-y-2 border-secondary py-3 shadow-card">
         <div className="marquee-3 pause-on-hover marquee-band items-center pr-10">
           {[...marqueeWords, ...marqueeWords, ...marqueeWords].map((word, i) => (
             <span key={i} className="flex items-center gap-10 text-2xl">
@@ -242,7 +242,7 @@ export default async function Home() {
           ))}
         </div>
       </div>
-      <div className="relative z-0 -my-3 rotate-[0.8deg] border-y border-blush/50 bg-white/95 py-3 shadow-card">
+      <div className="relative z-0 -my-3 rotate-[0.8deg] border-y-2 border-secondary bg-card py-3 shadow-card">
         <div className="marquee-3-rev pause-on-hover marquee-band items-center pr-10">
           {[...marqueeWords, ...marqueeWords, ...marqueeWords].map((word, i) => (
             <span key={i} className="flex items-center gap-10 text-2xl">
@@ -340,7 +340,7 @@ export default async function Home() {
             title={
               <>
                 Pick your{" "}
-                <span className="text-shimmer bg-gradient-to-r from-pink-dark via-pink to-gold bg-clip-text text-transparent">
+                <span className="text-shimmer text-gold">
                   collection
                 </span>
               </>
@@ -353,13 +353,13 @@ export default async function Home() {
             col.soon ? (
               <div
                 key={col.name}
-                className="group flex h-full flex-col items-center justify-center gap-2.5 rounded-[26px] border border-dashed border-blush/60 bg-white/60 p-5 text-center shadow-card"
+                className="group flex h-full flex-col items-center justify-center gap-2.5 border-2 border-dashed border-secondary bg-card p-5 text-center shadow-card"
               >
                 <span className="text-4xl opacity-70 grayscale-[0.2]">{col.emoji}</span>
-                <h3 className="font-display text-sm font-semibold leading-tight text-pink-deep/70">
+                <h3 className="font-display text-sm font-semibold leading-tight text-ink/70">
                   {col.name}
                 </h3>
-                <span className="rounded-full bg-gold-soft px-3 py-1 text-[10px] font-extrabold uppercase tracking-wide text-pink-deep">
+                <span className="bg-gold/20 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wide text-gold">
                   Coming soon
                 </span>
               </div>
@@ -367,7 +367,7 @@ export default async function Home() {
               <Reveal key={col.name} delay={(i % 6) * 70} className="flex h-full">
                 <Link
                   href={col.href}
-                  className="group flex w-full flex-col overflow-hidden rounded-[26px] border border-blush/40 bg-card shadow-card transition-all duration-300 hover:-translate-y-2 hover:shadow-pop-lg"
+                  className="group flex w-full flex-col overflow-hidden border-2 border-secondary bg-card shadow-card transition-all duration-300 hover:-translate-y-2 hover:shadow-pop-lg"
                   style={{ background: col.gradient }}
                 >
                   <div className="relative flex aspect-square items-center justify-center p-4">
@@ -381,11 +381,11 @@ export default async function Home() {
                     </span>
                     <span className="animate-twinkle absolute right-3 top-3 text-lg text-gold" style={{ animationDelay: `${(i % 6) * 0.4}s` }}>✦</span>
                   </div>
-                  <div className="flex flex-col items-center gap-2 border-t border-white/60 bg-white/40 p-4 text-center backdrop-blur-sm">
-                    <h3 className="font-display text-sm font-semibold leading-tight text-pink-deep">
+                  <div className="flex flex-col items-center gap-2 border-t-2 border-secondary bg-card/60 p-4 text-center backdrop-blur-sm">
+                    <h3 className="font-display text-sm font-semibold leading-tight text-blush">
                       {col.name}
                     </h3>
-                    <span className="flex items-center gap-1.5 rounded-full bg-grad-gold px-4 py-1.5 font-display text-xs font-semibold text-white shadow-sticker transition-all duration-300 group-hover:scale-105 group-hover:shadow-pop">
+                    <span className="flex items-center gap-1.5 bg-gold px-4 py-1.5 font-display text-xs font-semibold text-bg shadow-card transition-all duration-300 group-hover:scale-105 group-hover:shadow-pop">
                       Start now →
                     </span>
                   </div>
@@ -397,11 +397,11 @@ export default async function Home() {
       </section>
 
       {/* ───────────── MYSTERY SCOOPS ───────────── */}
-      <section className="relative mt-24 overflow-hidden border-y-2 border-dashed border-blush/40 bg-gradient-to-br from-mint/25 via-cream to-peach/30 py-24">
+      <section className="relative mt-24 overflow-hidden border-y-2 border-dashed border-blush/40 bg-cream py-24">
         <span className="animate-float absolute left-[5%] top-10 text-5xl opacity-30" style={{ "--tilt": "-6deg" } as React.CSSProperties}>🎲</span>
         <span className="animate-float-rev absolute right-[6%] top-14 text-4xl opacity-30" style={{ "--tilt": "8deg" } as React.CSSProperties}>🔮</span>
         <span className="animate-twinkle absolute left-[14%] bottom-10 text-2xl text-gold">✦</span>
-        <span className="animate-twinkle absolute right-[16%] bottom-16 text-xl text-pink-dark" style={{ animationDelay: "1.2s" }}>✧</span>
+        <span className="animate-twinkle absolute right-[16%] bottom-16 text-xl text-blush" style={{ animationDelay: "1.2s" }}>✧</span>
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -410,7 +410,7 @@ export default async function Home() {
               title={
                 <>
                   Scoop up a{" "}
-                  <span className="text-shimmer bg-gradient-to-r from-pink-dark via-pink to-gold bg-clip-text text-transparent">
+                  <span className="text-shimmer text-gold">
                     surprise
                   </span>
                 </>
@@ -424,7 +424,7 @@ export default async function Home() {
               <Reveal key={product.id} delay={(i % 6) * 70} className="flex h-full">
                 <Link
                   href={`/shop/${product.slug}`}
-                  className="group flex w-full flex-col overflow-hidden rounded-[28px] border border-blush/40 bg-card shadow-card transition-all duration-300 hover:-translate-y-2 hover:shadow-pop-lg"
+                  className="group flex w-full flex-col overflow-hidden border-2 border-secondary bg-card shadow-card transition-all duration-300 hover:-translate-y-2 hover:shadow-pop-lg"
                 >
                   <div className="relative h-40 overflow-hidden" style={{ background: product.gradient }}>
                     {product.image ? (
@@ -441,16 +441,16 @@ export default async function Home() {
                         </span>
                       </div>
                     )}
-                    <span className="animate-twinkle absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/85 font-display text-sm font-bold text-pink-dark shadow-sticker">
+                    <span className="animate-twinkle absolute right-3 top-3 flex h-8 w-8 items-center justify-center bg-card font-display text-sm font-bold text-blush shadow-card">
                       ?
                     </span>
                   </div>
                   <div className="flex flex-1 flex-col items-center gap-1 p-4 text-center">
-                    <h3 className="font-display text-base font-semibold leading-tight text-pink-deep transition-colors group-hover:text-pink-dark">
+                    <h3 className="font-display text-base font-semibold leading-tight text-blush transition-colors group-hover:text-blush">
                       {product.name}
                     </h3>
                     <p className="text-xs text-ink-soft">{product.tagline}</p>
-                    <div className="mt-auto pt-2 font-display text-2xl font-bold text-pink-dark">
+                    <div className="mt-auto pt-2 font-display text-2xl font-bold text-blush">
                       {formatPrice(product.price)}
                     </div>
                     <AddToCartButton product={product} />
@@ -465,20 +465,20 @@ export default async function Home() {
       {/* ───────────── GOLDEN TICKET ───────────── */}
       <section className="mx-auto max-w-7xl px-4 pt-24 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[40px] border-2 border-dashed border-gold bg-gradient-to-br from-gold-soft/80 via-cream to-blush-soft p-8 shadow-pop-lg sm:p-14">
+          <div className="relative overflow-hidden pixel-border-gold bg-gold/10 p-8 shadow-pop-lg sm:p-14">
             <span className="animate-twinkle absolute left-8 top-8 text-2xl text-gold">✦</span>
-            <span className="animate-twinkle absolute right-10 top-12 text-xl text-pink-dark" style={{ animationDelay: "1.1s" }}>✧</span>
+            <span className="animate-twinkle absolute right-10 top-12 text-xl text-blush" style={{ animationDelay: "1.1s" }}>✧</span>
             <span className="animate-twinkle absolute bottom-10 left-1/4 text-lg text-gold" style={{ animationDelay: "0.6s" }}>✨</span>
 
             <div className="relative grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
               {/* copy */}
               <div className="flex flex-col items-center gap-5 text-center lg:items-start lg:text-left">
-                <span className="animate-pop-in flex items-center gap-2 rounded-full border border-gold bg-white/80 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-gold shadow-sticker">
+                <span className="animate-pop-in flex items-center gap-2 border-2 border-gold bg-card px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-gold shadow-card">
                   ⭐ Golden Ticket ⭐
                 </span>
-                <h2 className="font-display text-3xl font-semibold leading-tight text-pink-deep sm:text-5xl">
+                <h2 className="font-display text-3xl font-semibold leading-tight text-blush sm:text-5xl">
                   Find a Golden Ticket{" "}
-                  <span className="text-shimmer bg-gradient-to-r from-gold via-pink-dark to-gold bg-clip-text text-transparent">
+                  <span className="text-shimmer text-gold">
                     &amp; Win!
                   </span>
                 </h2>
@@ -496,7 +496,7 @@ export default async function Home() {
                   ].map((r) => (
                     <div
                       key={r.label}
-                      className="flex items-center gap-2.5 rounded-2xl border border-blush/50 bg-white/85 px-3.5 py-2.5 text-sm font-bold text-pink-deep shadow-sticker"
+                      className="flex items-center gap-2.5 border-2 border-secondary bg-card px-3.5 py-2.5 text-sm font-bold text-blush shadow-card"
                     >
                       <span className="text-lg">{r.emoji}</span>
                       <span>{r.label}</span>
@@ -510,8 +510,8 @@ export default async function Home() {
 
               {/* ticket art */}
               <div className="relative mx-auto w-full max-w-sm">
-                <div className="dashed-card absolute left-1/2 top-1/2 h-[92%] w-[92%] -translate-x-1/2 -translate-y-1/2 rounded-[36px] opacity-60" />
-                <div className="animate-float-slow relative overflow-hidden rounded-[32px] border-2 border-gold/60 shadow-pop-lg" style={{ "--tilt": "-2deg" } as React.CSSProperties}>
+                <div className="dashed-card absolute left-1/2 top-1/2 h-[92%] w-[92%] -translate-x-1/2 -translate-y-1/2 opacity-60" />
+                <div className="animate-float-slow relative overflow-hidden border-2 border-gold/60 shadow-pop-lg" style={{ "--tilt": "-2deg" } as React.CSSProperties}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/golden-ticket/front.png"
@@ -519,7 +519,7 @@ export default async function Home() {
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <span className="animate-float absolute -right-3 -top-4 rounded-2xl bg-grad-gold px-4 py-2 font-display text-sm font-semibold text-white shadow-sticker" style={{ "--tilt": "4deg" } as React.CSSProperties}>
+                <span className="animate-float absolute -right-3 -top-4 bg-gold px-4 py-2 font-display text-sm font-semibold text-bg shadow-card" style={{ "--tilt": "4deg" } as React.CSSProperties}>
                   🎉 You win!
                 </span>
               </div>
@@ -529,25 +529,25 @@ export default async function Home() {
       </section>
 
       {/* ───────────── PASSPORT & STAMP ───────────── */}
-      <section className="relative mt-24 overflow-hidden border-y-2 border-dashed border-blush/40 bg-grad-blush-soft py-24">
+      <section className="relative mt-24 overflow-hidden border-y-2 border-dashed border-blush/40 bg-bg py-24">
         <span className="animate-float absolute left-6 top-8 text-4xl opacity-70" style={{ "--tilt": "-8deg" } as React.CSSProperties}>🛂</span>
         <span className="animate-float-slow absolute bottom-8 right-8 text-4xl opacity-70" style={{ "--tilt": "6deg" } as React.CSSProperties}>✨</span>
         <Reveal>
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
             {/* left text */}
             <div className="flex flex-col items-start gap-6">
-              <span className="flex items-center gap-2 rounded-full border border-gold bg-gold-soft/40 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-pink-dark">
+              <span className="flex items-center gap-2 border-2 border-gold bg-gold/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-gold">
                 🛂 Collect & win
               </span>
-              <h2 className="font-display text-3xl font-semibold leading-tight text-pink-deep sm:text-5xl">
+              <h2 className="font-display text-3xl font-semibold leading-tight text-blush sm:text-5xl">
                 Meet your{" "}
-                <span className="text-shimmer bg-gradient-to-r from-gold via-pink-dark to-gold bg-clip-text text-transparent">
+                <span className="text-shimmer text-gold">
                   Mini Bow Passport
                 </span>
               </h2>
               <p className="max-w-md text-lg text-ink">
                 Every order over <b>₹199</b> comes with a{" "}
-                <span className="rounded-full bg-gold-soft/60 px-2 py-0.5 font-bold text-pink-deep">
+                <span className="bg-gold/20 px-2 py-0.5 font-bold text-gold">
                   FREE Mini Bow Passport
                 </span>{" "}
                 + a stamp — fill it and unlock rewards. 💝
@@ -556,7 +556,7 @@ export default async function Home() {
                 {REWARDS.map((s) => (
                   <div
                     key={s.at}
-                    className="flex items-center gap-2.5 rounded-2xl border border-blush/50 bg-white/85 px-3.5 py-2.5 text-sm font-bold text-pink-deep shadow-sticker"
+                    className="flex items-center gap-2.5 border-2 border-secondary bg-card px-3.5 py-2.5 text-sm font-bold text-blush shadow-card"
                   >
                     <span className="text-lg">{s.emoji}</span>
                     <span>
@@ -575,8 +575,8 @@ export default async function Home() {
 
             {/* right art */}
             <div className="relative mx-auto w-full max-w-sm">
-              <div className="dashed-card absolute left-1/2 top-1/2 h-[92%] w-[92%] -translate-x-1/2 -translate-y-1/2 rounded-[36px] opacity-60" />
-              <div className="animate-float-slow relative overflow-hidden rounded-[32px] border-2 border-gold/60 shadow-pop-lg" style={{ "--tilt": "-2deg" } as React.CSSProperties}>
+              <div className="dashed-card absolute left-1/2 top-1/2 h-[92%] w-[92%] -translate-x-1/2 -translate-y-1/2 opacity-60" />
+              <div className="animate-float-slow relative overflow-hidden border-2 border-gold/60 shadow-pop-lg" style={{ "--tilt": "-2deg" } as React.CSSProperties}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/passport/passport.png"
@@ -584,7 +584,7 @@ export default async function Home() {
                   className="h-full w-full object-cover"
                 />
               </div>
-              <div className="animate-float absolute -bottom-5 -left-6 h-28 w-28 overflow-hidden rounded-full border-2 border-gold/60 bg-white shadow-pop-lg" style={{ "--tilt": "6deg" } as React.CSSProperties}>
+              <div className="animate-float absolute -bottom-5 -left-6 h-28 w-28 overflow-hidden border-2 border-gold/60 bg-card shadow-pop-lg" style={{ "--tilt": "6deg" } as React.CSSProperties}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/passport/stamp.png"
@@ -592,7 +592,7 @@ export default async function Home() {
                   className="h-full w-full object-cover"
                 />
               </div>
-              <span className="animate-float absolute -right-3 -top-4 rounded-2xl bg-grad-gold px-4 py-2 font-display text-sm font-semibold text-white shadow-sticker" style={{ "--tilt": "4deg" } as React.CSSProperties}>
+              <span className="animate-float absolute -right-3 -top-4 bg-gold px-4 py-2 font-display text-sm font-semibold text-bg shadow-card" style={{ "--tilt": "4deg" } as React.CSSProperties}>
                 ✨ Stamp it!
               </span>
             </div>
@@ -603,16 +603,16 @@ export default async function Home() {
       {/* ───────────── PROMO BANNER ───────────── */}
       <section className="mx-auto max-w-7xl px-4 pt-24 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="bg-animated-deep relative overflow-hidden rounded-[40px] p-10 text-white shadow-pop-lg sm:p-16">
+          <div className="bg-animated-deep relative overflow-hidden p-10 text-white shadow-pop-lg sm:p-16">
             <span className="animate-float absolute left-6 top-6 text-5xl opacity-90" style={{ "--tilt": "-8deg" } as React.CSSProperties}>🧸</span>
             <span className="animate-float-slow absolute right-8 top-10 text-6xl opacity-80" style={{ "--tilt": "6deg" } as React.CSSProperties}>🎀</span>
             <span className="animate-float-rev absolute bottom-6 left-1/3 text-4xl opacity-70" style={{ "--tilt": "5deg" } as React.CSSProperties}>✨</span>
             <div className="relative flex flex-col items-center gap-6 text-center">
-              <span className="rounded-full bg-white/20 px-4 py-1.5 text-xs font-bold uppercase tracking-widest backdrop-blur-sm">
+              <span className="bg-white/20 px-4 py-1.5 text-xs font-bold uppercase tracking-widest backdrop-blur-sm">
                 Limited time
               </span>
               <h2 className="max-w-2xl font-display text-3xl font-semibold leading-tight sm:text-5xl">
-                Back-to-school bows, <span className="text-gold-soft">up to 30% off</span>
+                Back-to-school bows, <span className="text-gold">up to 30% off</span>
               </h2>
               <p className="max-w-md text-white/85">
                 Stock up on everyday cuties before the season sells out.
@@ -644,19 +644,19 @@ export default async function Home() {
           {testimonials.map((t, i) => (
             <Reveal key={t.name} delay={i * 100}>
               <figure
-                className={`relative flex h-full flex-col gap-4 rounded-[28px] border border-blush/40 bg-card p-7 shadow-card transition-all duration-300 hover:-translate-y-2 hover:rotate-0 hover:shadow-pop-lg ${
+                className={`pixel-card relative flex h-full flex-col gap-4 border-2 border-secondary bg-card p-7 transition-all duration-300 hover:-translate-y-2 hover:rotate-0 ${
                   i === 1 ? "lg:rotate-2" : i === 2 ? "lg:-rotate-1" : ""
                 }`}
               >
                 <span className={`washi-tape ${i === 1 ? "pink" : i === 2 ? "mint" : ""}`} />
                 <div className="flex items-center gap-1 text-lg text-gold">★★★★★</div>
-                <blockquote className="flex-1 leading-relaxed text-ink">“{t.quote}”</blockquote>
+                <blockquote className="flex-1 leading-relaxed text-ink">&quot;{t.quote}&quot;</blockquote>
                 <figcaption className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-grad-blush text-xl shadow-sticker">
+                  <span className="flex h-11 w-11 items-center justify-center bg-blush text-xl shadow-card">
                     {t.emoji}
                   </span>
                   <div>
-                    <div className="font-display font-semibold text-pink-deep">{t.name}</div>
+                    <div className="font-display font-semibold text-blush">{t.name}</div>
                     <div className="text-xs font-semibold text-ink-soft">{t.role}</div>
                   </div>
                 </figcaption>
@@ -669,17 +669,17 @@ export default async function Home() {
       {/* ───────────── CONNECT WITH US ───────────── */}
       <section className="mx-auto max-w-7xl px-4 pt-24 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[40px] border border-blush/40 bg-card p-8 shadow-pop-lg sm:p-12">
+          <div className="relative overflow-hidden border-2 border-secondary bg-card p-8 shadow-pop-lg sm:p-12">
             <span className="animate-twinkle absolute left-8 top-8 text-xl text-gold">✦</span>
-            <span className="animate-twinkle absolute right-10 top-10 text-lg text-pink-dark" style={{ animationDelay: "1s" }}>✧</span>
+            <span className="animate-twinkle absolute right-10 top-10 text-lg text-blush" style={{ animationDelay: "1s" }}>✧</span>
 
             <div className="relative flex flex-col items-center gap-4 text-center">
-              <span className="flex items-center gap-2 rounded-full border border-blush bg-blush/20 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-pink-dark">
+              <span className="flex items-center gap-2 border-2 border-blush bg-blush/20 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-blush">
                 📱 Connect with us
               </span>
-              <h2 className="font-display text-3xl font-semibold leading-tight text-pink-deep sm:text-4xl">
+              <h2 className="font-display text-3xl font-semibold leading-tight text-blush sm:text-4xl">
                 We&apos;re one message away{" "}
-                <span className="text-shimmer bg-gradient-to-r from-pink-dark via-pink to-gold bg-clip-text text-transparent">
+                <span className="text-shimmer text-gold">
                   💗
                 </span>
               </h2>
@@ -732,17 +732,17 @@ export default async function Home() {
                   href={c.href}
                   target={c.href.startsWith("http") ? "_blank" : undefined}
                   rel="noreferrer"
-                  className="group flex items-center gap-3.5 rounded-[24px] border border-blush/40 bg-bg px-5 py-4 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-pink/40 hover:bg-white hover:shadow-pop-lg"
+                  className="group flex items-center gap-3.5 border-2 border-secondary bg-bg px-5 py-4 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-blush/40 hover:bg-card hover:shadow-pop-lg"
                   style={{ animationDelay: `${i * 60}ms` }}
                 >
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-grad-blush text-xl shadow-sticker transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center bg-blush text-xl shadow-card transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
                     {c.emoji}
                   </span>
                   <span className="min-w-0">
                     <span className="block text-[11px] font-bold uppercase tracking-widest text-ink-soft">
                       {c.label}
                     </span>
-                    <span className="block truncate font-display text-sm font-semibold text-pink-deep transition-colors group-hover:text-pink-dark">
+                    <span className="block truncate font-display text-sm font-semibold text-blush transition-colors group-hover:text-blush">
                       {c.value}
                     </span>
                   </span>
@@ -757,7 +757,7 @@ export default async function Home() {
       <section className="mx-auto max-w-7xl px-4 pt-24 text-center sm:px-6 lg:px-8">
         <Reveal className="flex flex-col items-center gap-6">
           <span className="animate-wiggle text-6xl">🎀</span>
-          <h2 className="max-w-2xl font-display text-4xl font-semibold leading-tight text-pink-deep sm:text-5xl">
+          <h2 className="max-w-2xl font-display text-4xl font-semibold leading-tight text-blush sm:text-5xl">
             Ready to bow-tify your look?
           </h2>
           <p className="max-w-md text-lg text-ink-soft">

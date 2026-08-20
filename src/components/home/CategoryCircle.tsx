@@ -22,7 +22,7 @@ export default function CategoryCircle({ cat, index }: { cat: CategoryMeta; inde
         <span className="cat-sparkle animate-twinkle">✦</span>
       </div>
       <span className="text-center">
-        <span className="block font-display text-lg font-semibold leading-tight text-pink-deep transition-colors group-hover:text-pink-dark">
+        <span className="block font-display text-lg font-semibold leading-tight text-blush transition-colors group-hover:text-blush">
           {cat.name}
         </span>
         <span className="mt-1 block text-xs font-semibold text-ink-soft">{cat.blurb}</span>

@@ -8,7 +8,7 @@ import SocialLinks from "./SocialLinks";
 
 const columns = [
   {
-    title: "Shop",
+    title: "SHOP",
     links: [
       { label: "All Bows", href: "/shop" },
       { label: "Classic Bows", href: "/shop?cat=Classic+Bows" },
@@ -20,7 +20,7 @@ const columns = [
     ],
   },
   {
-    title: "Help",
+    title: "HELP",
     links: [
       { label: "Track Order", href: "/track-order" },
       { label: "Passport Rewards", href: "/rewards" },
@@ -30,7 +30,7 @@ const columns = [
     ],
   },
   {
-    title: "Company",
+    title: "COMPANY",
     links: [
       { label: "About Us", href: "/about" },
       { label: "Wishlist", href: "/wishlist" },
@@ -40,7 +40,7 @@ const columns = [
   },
 ];
 
-const payments = ["UPI", "Visa", "Mastercard", "RuPay", "Netbanking", "COD"];
+const payments = ["UPI", "Visa", "Mastercard", "RuPay", "COD"];
 
 export default function Footer() {
   const pathname = usePathname();
@@ -48,80 +48,79 @@ export default function Footer() {
   if (pathname.startsWith("/admin")) return null;
 
   return (
-    <footer className="mt-20 border-t-2 border-dashed border-blush/40 bg-grad-blush-soft">
+    <footer className="mt-16 border-t-4 border-blush bg-cream">
       {/* newsletter band */}
-      <div className="border-b border-blush/40 bg-dot-hearts">
-        <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-4 py-16 text-center sm:px-6 lg:px-8">
-          <span className="animate-float inline-flex text-5xl" style={{ "--tilt": "-4deg" } as React.CSSProperties}>💌</span>
-          <span className="inline-flex items-center gap-2 rounded-full border border-blush bg-white/80 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-pink-dark shadow-sticker">
-            🎀 The bow besties club
+      <div className="bg-dot-hearts border-b-2 border-secondary">
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 px-4 py-12 text-center sm:px-6 lg:px-8">
+          <span className="animate-float inline-flex text-4xl">★</span>
+          <span className="inline-flex items-center gap-2 border-2 border-gold bg-card px-3 py-1 text-[9px] font-bold uppercase tracking-widest text-gold">
+            THE BOW BESTIES CLUB
           </span>
-          <h3 className="font-display text-3xl font-semibold text-pink-deep sm:text-4xl">
-            Get <span className="text-gold">10% off</span> your first order
+          <h3 className="font-display text-lg text-ink sm:text-xl">
+            Get <span className="text-gold">10% OFF</span> your first order
           </h3>
-          <p className="max-w-md text-ink-soft">
-            Join the club for early access to new drops, secret sales and a welcome treat.
-          </p>
           <NewsletterForm />
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div className="flex flex-col gap-4">
-            <Link href="/" className="flex items-center gap-2.5">
-              <span className="hover-wobble flex h-10 w-10 items-center justify-center overflow-hidden rounded-2xl shadow-sticker">
-                <Image
-                  src="/logo.png"
-                  alt="Mini Bow logo"
-                  width={40}
-                  height={40}
-                  className="h-full w-full object-cover"
-                />
-              </span>
-              <span className="font-display text-2xl font-semibold text-pink-deep">
-                Mini<span className="text-gold"> Bow</span>
-              </span>
+      {/* footer grid */}
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid gap-8 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          {/* brand */}
+          <div>
+            <Link href="/" className="inline-flex items-center gap-2">
+              <Image src="/logo.png" alt="Mini Bow" width={40} height={40} className="border-2 border-blush" />
+              <span className="font-display text-[11px] text-blush">MINI BOW</span>
             </Link>
-            <p className="max-w-xs text-sm leading-relaxed text-ink-soft">
-              Handmade bows &amp; accessories made with a whole lot of love. Small bows, big
-              smiles — for every little joy.
+            <p className="mt-3 max-w-xs text-sm text-ink-soft">
+              Small bows, big smiles — handmade with love in India.
             </p>
-            <SocialLinks />
+            <div className="mt-4">
+              <SocialLinks />
+            </div>
           </div>
 
+          {/* link columns */}
           {columns.map((col) => (
-            <div key={col.title} className="flex flex-col gap-3">
-              <h4 className="font-display text-lg font-semibold text-pink-deep">{col.title}</h4>
-              {col.links.map((link) => (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  className="w-fit text-sm font-semibold text-ink-soft transition-all duration-200 hover:translate-x-0.5 hover:text-pink-dark"
-                >
-                  {link.label}
-                </Link>
-              ))}
+            <div key={col.title}>
+              <h4
+                className="mb-3 text-[10px] font-bold uppercase tracking-widest text-blush"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                {col.title}
+              </h4>
+              <ul className="flex flex-col gap-2">
+                {col.links.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-ink-soft transition-colors hover:text-blush"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
+      </div>
 
-        <div className="mt-12 border-t border-blush/40 pt-6">
-          <div className="flex flex-col items-center justify-between gap-4 text-xs font-semibold text-ink-soft sm:flex-row">
-            <p>© {new Date().getFullYear()} Mini Bow. Made with 💗 in India.</p>
-            <p className="flex items-center gap-2">
-              Secure payments:
-              <span className="flex flex-wrap items-center justify-center gap-1.5">
-                {payments.map((p) => (
-                  <span
-                    key={p}
-                    className="rounded-full bg-white px-3 py-1 font-bold text-pink-dark shadow-sticker"
-                  >
-                    {p}
-                  </span>
-                ))}
+      {/* bottom bar */}
+      <div className="border-t-2 border-secondary bg-card">
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 px-4 py-4 sm:flex-row sm:justify-between sm:px-6 lg:px-8">
+          <p className="text-xs text-ink-soft">
+            &copy; {new Date().getFullYear()} Mini Bow. All rights reserved.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {payments.map((p) => (
+              <span
+                key={p}
+                className="border border-secondary bg-cream px-2 py-0.5 text-[9px] font-bold text-ink"
+              >
+                {p}
               </span>
-            </p>
+            ))}
           </div>
         </div>
       </div>

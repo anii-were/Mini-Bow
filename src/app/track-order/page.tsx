@@ -9,14 +9,14 @@ export const metadata: Metadata = {
 
 export default function TrackOrderPage() {
   return (
-    <div className="bg-grad-blush-soft">
+    <div className="bg-bg">
       <PageHero
         emoji="📦"
         eyebrow="Track your order"
         title={
           <>
             Where is my{" "}
-            <span className="text-shimmer bg-gradient-to-r from-pink-dark via-pink to-gold bg-clip-text text-transparent">
+            <span className="text-shimmer text-gold">
               order?
             </span>
           </>

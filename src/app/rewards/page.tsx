@@ -37,14 +37,14 @@ const steps = [
 
 export default function RewardsPage() {
   return (
-    <div className="bg-grad-blush-soft">
+    <div className="bg-bg">
       <PageHero
         emoji="🛂"
         eyebrow="Mini Bow Passport & Stamps"
         title={
           <>
             Collect stamps,{" "}
-            <span className="text-shimmer bg-gradient-to-r from-pink-dark via-pink to-gold bg-clip-text text-transparent">
+            <span className="text-shimmer text-gold">
               unlock treats
             </span>{" "}
             🎀
@@ -70,12 +70,12 @@ export default function RewardsPage() {
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, i) => (
               <Reveal key={step.title} delay={i * 90} className="flex h-full">
-                <div className="relative flex h-full flex-col items-center gap-3 rounded-[28px] border border-blush/40 bg-card p-6 text-center shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-pop">
-                  <span className="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 rounded-sm px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-widest text-pink-deep">
+                <div className="pixel-card relative flex h-full flex-col items-center gap-3 border-2 border-secondary bg-card p-6 text-center shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-pop">
+                  <span className="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 rounded-sm px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-widest text-blush">
                     Step {i + 1}
                   </span>
                   <span className="hover-wobble mt-3 text-5xl">{step.emoji}</span>
-                  <h3 className="font-display text-lg font-semibold text-pink-deep">{step.title}</h3>
+                  <h3 className="font-display text-lg font-semibold text-blush">{step.title}</h3>
                   <p className="text-sm text-ink-soft">{step.text}</p>
                 </div>
               </Reveal>
@@ -91,7 +91,7 @@ export default function RewardsPage() {
               title={
                 <>
                   What your{" "}
-                  <span className="text-shimmer bg-gradient-to-r from-gold via-pink-dark to-gold bg-clip-text text-transparent">
+                  <span className="text-shimmer text-gold">
                     stamps unlock
                   </span>
                 </>
@@ -102,12 +102,12 @@ export default function RewardsPage() {
           <div className="mt-10 flex flex-col gap-4">
             {REWARDS.map((reward, i) => (
               <Reveal key={reward.at} delay={i * 80}>
-                <div className="flex items-center gap-5 rounded-[28px] border-2 border-blush/40 bg-white p-5 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/50 hover:shadow-pop-lg sm:p-6">
-                  <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-grad-gold text-3xl shadow-sticker">
+                <div className="flex items-center gap-5 border-2 border-blush/40 bg-card p-5 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/50 hover:shadow-pop-lg sm:p-6">
+                  <span className="flex h-16 w-16 shrink-0 items-center justify-center bg-gold text-3xl shadow-card">
                     {reward.emoji}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="font-display text-xl font-semibold text-pink-deep">{reward.label}</p>
+                    <p className="font-display text-xl font-semibold text-blush">{reward.label}</p>
                     <p className="text-sm font-semibold text-ink-soft">
                       Unlocks at {reward.at} stamp{reward.at > 1 ? "s" : ""}
                     </p>
@@ -116,8 +116,8 @@ export default function RewardsPage() {
                     {Array.from({ length: PASSPORT_SIZE }).map((_, s) => (
                       <span
                         key={s}
-                        className={`h-3 w-3 rounded-full transition-all ${
-                          s < reward.at ? "bg-grad-gold shadow-sticker" : "bg-blush/60"
+                        className={`h-3 w-3 transition-all ${
+                          s < reward.at ? "bg-gold shadow-card" : "bg-blush/60"
                         }`}
                       />
                     ))}
@@ -130,14 +130,14 @@ export default function RewardsPage() {
 
         {/* CTA */}
         <Reveal>
-          <div className="relative mt-20 overflow-hidden rounded-[40px] border-2 border-dashed border-gold bg-gradient-to-br from-gold-soft/80 via-cream to-blush-soft p-8 text-center shadow-pop-lg sm:p-14">
+          <div className="relative mt-20 overflow-hidden pixel-border-gold bg-gold/10 p-8 text-center shadow-pop-lg sm:p-14">
             <span className="animate-twinkle absolute left-10 top-10 text-2xl text-gold">✦</span>
-            <span className="animate-twinkle absolute right-12 top-14 text-xl text-pink-dark" style={{ animationDelay: "1.1s" }}>✧</span>
+            <span className="animate-twinkle absolute right-12 top-14 text-xl text-blush" style={{ animationDelay: "1.1s" }}>✧</span>
             <span className="animate-twinkle absolute bottom-10 left-1/4 text-lg text-gold" style={{ animationDelay: "0.6s" }}>✨</span>
             <span className="animate-float inline-block text-6xl">🛂</span>
-            <h2 className="mt-4 font-display text-3xl font-semibold text-pink-deep sm:text-4xl">
+            <h2 className="mt-4 font-display text-3xl font-semibold text-blush sm:text-4xl">
               Ready to start your{" "}
-              <span className="text-shimmer bg-gradient-to-r from-gold via-pink-dark to-gold bg-clip-text text-transparent">
+              <span className="text-shimmer text-gold">
                 collection?
               </span>
             </h2>

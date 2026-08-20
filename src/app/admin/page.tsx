@@ -18,10 +18,10 @@ export const metadata: Metadata = {
 };
 
 const orderStatusPill: Record<OrderStatus, string> = {
-  placed: "bg-gold-soft text-pink-deep",
-  packed: "bg-blush/40 text-pink-dark",
-  shipped: "bg-mint/50 text-[#3d6b50]",
-  delivered: "bg-grad-gold text-white",
+  placed: "bg-gold text-bg border border-[#ffee55]",
+  packed: "bg-blush text-bg border border-blush-soft",
+  shipped: "bg-mint text-bg border border-[#88ffbb]",
+  delivered: "bg-gold text-bg border border-[#ffee55]",
 };
 
 export default async function AdminPage() {
@@ -51,85 +51,69 @@ export default async function AdminPage() {
   const awaiting = allOrders.filter((o) => o.status === "placed" || o.status === "packed").length;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
       <AdminHeader
-        title={
-          <>
-            Admin <span className="text-gold">dashboard</span>
-          </>
-        }
+        title={<>ADMIN <span className="text-gold">DASHBOARD</span></>}
         subtitle="A quick pulse on your shop — products, orders and fulfilment."
-        actions={<Button href="/admin/new" variant="gold">+ New product</Button>}
+        actions={<Button href="/admin/new" variant="gold">+ NEW PRODUCT</Button>}
       />
 
       {conn && (
-        <div className="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <div className="rounded-[24px] border border-blush/40 bg-card p-5 shadow-card">
-            <p className="font-display text-3xl font-semibold text-pink-deep">{products.length}</p>
-            <p className="mt-1 text-xs font-bold uppercase tracking-widest text-ink-soft">Products</p>
-          </div>
-          <div className="rounded-[24px] border border-blush/40 bg-card p-5 shadow-card">
-            <p className="font-display text-3xl font-semibold text-pink-deep">{orderCount}</p>
-            <p className="mt-1 text-xs font-bold uppercase tracking-widest text-ink-soft">Orders</p>
-          </div>
-          <div className="rounded-[24px] border border-blush/40 bg-card p-5 shadow-card">
-            <p className="font-display text-3xl font-semibold text-gold">{formatPrice(revenue)}</p>
-            <p className="mt-1 text-xs font-bold uppercase tracking-widest text-ink-soft">Revenue</p>
-          </div>
-          <div className="rounded-[24px] border border-blush/40 bg-card p-5 shadow-card">
-            <p className="font-display text-3xl font-semibold text-gold">{awaiting}</p>
-            <p className="mt-1 text-xs font-bold uppercase tracking-widest text-ink-soft">Awaiting fulfilment</p>
-          </div>
+        <div className="mb-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {[
+            { label: "PRODUCTS", value: products.length, color: "text-ink" },
+            { label: "ORDERS", value: orderCount, color: "text-ink" },
+            { label: "REVENUE", value: formatPrice(revenue), color: "text-gold" },
+            { label: "AWAITING", value: awaiting, color: "text-gold" },
+          ].map((s) => (
+            <div key={s.label} className="border-2 border-secondary bg-card p-4">
+              <p className={`font-display text-lg font-bold ${s.color}`}>{s.value}</p>
+              <p className="mt-1 text-[9px] font-bold uppercase tracking-widest text-ink-soft" style={{ fontFamily: "var(--font-display)" }}>
+                {s.label}
+              </p>
+            </div>
+          ))}
         </div>
       )}
 
       {!authEnabled && (
-        <div className="dashed-card mb-8 rounded-3xl bg-white/70 p-6 text-sm text-ink">
-          <p className="font-display text-base font-semibold text-pink-deep">🔓 Admin is wide open</p>
+        <div className="dashed-card mb-8 border-2 border-gold bg-card p-4 text-sm text-ink">
+          <p className="font-display text-[11px] text-gold">⚠ ADMIN IS WIDE OPEN</p>
           <p className="mt-1">
-            Set <code className="rounded bg-blush/40 px-1.5 py-0.5 text-pink-deep">ADMIN_PASSWORD</code> (and optionally{" "}
-            <code className="rounded bg-blush/40 px-1.5 py-0.5 text-pink-deep">ADMIN_EMAIL</code>) in{" "}
-            <code className="rounded bg-blush/40 px-1.5 py-0.5 text-pink-deep">.env.local</code> to protect the admin
-            area and write APIs.
+            Set <code className="bg-gold/20 px-1 text-gold">ADMIN_PASSWORD</code> in{" "}
+            <code className="bg-gold/20 px-1 text-gold">.env.local</code> to protect the admin area.
           </p>
         </div>
       )}
 
       {!conn && (
-        <div className="dashed-card mb-8 rounded-3xl bg-white/70 p-6 text-sm text-ink">
-          <p className="font-display text-base font-semibold text-pink-deep">💾 Database not connected</p>
+        <div className="dashed-card mb-8 border-2 border-blush bg-card p-4 text-sm text-ink">
+          <p className="font-display text-[11px] text-blush">⚠ DATABASE NOT CONNECTED</p>
           <p className="mt-1">
-            Add <code className="rounded bg-blush/40 px-1.5 py-0.5 text-pink-deep">MONGODB_URI</code> to{" "}
-            <code className="rounded bg-blush/40 px-1.5 py-0.5 text-pink-deep">.env.local</code>, restart the server,
-            then run <code className="rounded bg-blush/40 px-1.5 py-0.5 text-pink-deep">npm run seed</code> to load the catalog.
+            Add <code className="bg-blush/20 px-1 text-blush">MONGODB_URI</code> to{" "}
+            <code className="bg-blush/20 px-1 text-blush">.env.local</code> and restart.
           </p>
         </div>
       )}
 
       {conn && recentOrders.length > 0 && (
-        <div className="mb-8 rounded-[28px] border border-blush/50 bg-card p-4 shadow-card sm:p-6">
+        <div className="mb-8 border-2 border-secondary bg-card p-4">
           <div className="mb-4 flex items-center justify-between px-1">
-            <h2 className="font-display text-xl font-semibold text-pink-deep">Recent orders</h2>
-            <Button href="/admin/orders" variant="white" size="sm">View all →</Button>
+            <h2 className="font-display text-[11px] text-ink">RECENT ORDERS</h2>
+            <Button href="/admin/orders" variant="white" size="sm">VIEW ALL →</Button>
           </div>
-          <ul className="flex flex-col gap-2.5">
+          <ul className="flex flex-col gap-2">
             {recentOrders.map((o) => (
               <li
                 key={o.orderNumber}
-                className="flex flex-wrap items-center gap-3 rounded-2xl border-2 border-blush/40 bg-white px-4 py-3"
+                className="flex flex-wrap items-center gap-3 border-2 border-secondary bg-cream px-4 py-2.5"
               >
-                <span className="font-display font-bold text-pink-deep">#{o.orderNumber}</span>
-                <span className="min-w-0 flex-1 truncate text-sm font-semibold text-ink-soft">{o.customerName}</span>
-                <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold capitalize ${orderStatusPill[o.status]}`}>
+                <span className="font-display text-[10px] text-ink">#{o.orderNumber}</span>
+                <span className="min-w-0 flex-1 truncate text-sm text-ink-soft">{o.customerName}</span>
+                <span className={`px-2 py-0.5 text-[8px] font-bold uppercase ${orderStatusPill[o.status]}`}>
                   {o.status}
                 </span>
-                <span className="font-display font-bold text-pink-deep">{formatPrice(o.total)}</span>
-                <span className="hidden text-xs font-semibold text-ink-soft sm:inline">
-                  {new Date(o.placedAt).toLocaleDateString("en-IN", {
-                    day: "numeric",
-                    month: "short",
-                  })}
-                </span>
+                <span className="font-display text-[10px] font-bold text-gold">{formatPrice(o.total)}</span>
               </li>
             ))}
           </ul>
@@ -137,24 +121,21 @@ export default async function AdminPage() {
       )}
 
       {conn && products.length === 0 && (
-        <div className="dashed-card mb-8 rounded-3xl bg-white/70 p-6 text-center">
-          <p className="font-display text-lg font-semibold text-pink-deep">No products yet 🎀</p>
-          <p className="mt-1 text-sm text-ink-soft">
-            Add your first product below, or run{" "}
-            <code className="rounded bg-blush/40 px-1.5 py-0.5 text-pink-deep">npm run seed</code> to load the starter catalog.
-          </p>
+        <div className="dashed-card mb-8 border-2 border-blush bg-card p-6 text-center">
+          <p className="font-display text-[11px] text-ink">NO PRODUCTS YET</p>
+          <p className="mt-1 text-sm text-ink-soft">Add your first product or run npm run seed.</p>
         </div>
       )}
 
       {products.length > 0 && (
-        <div className="rounded-[28px] border border-blush/50 bg-card p-4 shadow-card sm:p-6">
+        <div className="border-2 border-secondary bg-card p-4">
           <div className="mb-4 flex items-center justify-between px-1">
-            <h2 className="font-display text-xl font-semibold text-pink-deep">Your products</h2>
-            <span className="rounded-full border border-blush bg-white/70 px-3 py-1 text-xs font-bold text-ink-soft">
-              {products.length} listed
+            <h2 className="font-display text-[11px] text-ink">YOUR PRODUCTS</h2>
+            <span className="border border-secondary bg-cream px-2 py-0.5 text-[9px] font-bold text-ink-soft">
+              {products.length} LISTED
             </span>
           </div>
-          <ul className="flex flex-col gap-3">
+          <ul className="flex flex-col gap-2">
             {products.map((p) => (
               <ProductRow key={p.id} product={p} />
             ))}

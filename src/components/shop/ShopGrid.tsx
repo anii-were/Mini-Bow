@@ -1,9 +1,16 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import ProductCard from "@/components/ui/ProductCard";
 import { categories } from "@/lib/categories";
+import ProductCard from "@/components/ui/ProductCard";
 import type { Product } from "@/lib/types";
+
+const sortOptions = [
+  { value: "loved", label: "MOST LOVED" },
+  { value: "price-asc", label: "PRICE LOW→HIGH" },
+  { value: "price-desc", label: "PRICE HIGH→LOW" },
+  { value: "rating", label: "TOP RATED" },
+];
 
 interface ShopGridProps {
   products: Product[];
@@ -11,154 +18,115 @@ interface ShopGridProps {
   initialTag?: string;
 }
 
-type SortKey = "popular" | "price-asc" | "price-desc" | "rating";
-
-const sortOptions: { key: SortKey; label: string }[] = [
-  { key: "popular", label: "Most loved" },
-  { key: "price-asc", label: "Price: low → high" },
-  { key: "price-desc", label: "Price: high → low" },
-  { key: "rating", label: "Top rated" },
-];
-
-export default function ShopGrid({
-  products,
-  initialCategory = "",
-  initialTag = "",
-}: ShopGridProps) {
+export default function ShopGrid({ products, initialCategory, initialTag }: ShopGridProps) {
   const [query, setQuery] = useState("");
-  const [active, setActive] = useState(initialCategory);
-  const [tag, setTag] = useState(initialTag);
-  const [sort, setSort] = useState<SortKey>("popular");
-
-  const chips = ["All", ...categories.map((c) => c.name)];
-  const chipEmoji: Record<string, string> = {
-    All: "✨",
-    ...Object.fromEntries(categories.map((c) => [c.name, c.emoji])),
-  };
+  const [active, setActive] = useState(initialCategory ?? "");
+  const [tag, setTag] = useState(initialTag ?? "");
+  const [sort, setSort] = useState("loved");
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const list = products.filter((p) => {
-      const matchesCat = tag ? true : !active || active === "All" || p.category === active;
-      const matchesTag = !tag || p.tags.includes(tag);
-      const matchesQuery =
-        !q ||
-        p.name.toLowerCase().includes(q) ||
-        p.tagline.toLowerCase().includes(q) ||
-        p.tags.some((t) => t.includes(q));
-      return matchesCat && matchesTag && matchesQuery;
-    });
+    let list = [...products];
 
-    return [...list].sort((a, b) => {
-      switch (sort) {
-        case "price-asc":
-          return a.price - b.price;
-        case "price-desc":
-          return b.price - a.price;
-        case "rating":
-          return b.rating - a.rating || b.reviews - a.reviews;
-        default:
-          return b.reviews - a.reviews || b.rating - a.rating;
-      }
-    });
-  }, [products, query, active, tag, sort]);
+    if (active) list = list.filter((p) => p.category === active);
+    if (tag) list = list.filter((p) => p.tags?.includes(tag));
+    if (query.trim()) {
+      const q = query.toLowerCase();
+      list = list.filter(
+        (p) =>
+          p.name.toLowerCase().includes(q) ||
+          p.tagline?.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q)
+      );
+    }
+
+    switch (sort) {
+      case "price-asc": list.sort((a, b) => a.price - b.price); break;
+      case "price-desc": list.sort((a, b) => b.price - a.price); break;
+      case "rating": list.sort((a, b) => b.rating - a.rating); break;
+      default: list.sort((a, b) => b.reviews - a.reviews);
+    }
+
+    return list;
+  }, [products, active, tag, query, sort]);
+
+  const count = filtered.length;
 
   return (
-    <div className="flex flex-col gap-8">
-      {/* search + sort */}
-      <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
-        <div className="relative w-full max-w-md">
-          <span className="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-lg">
-            🔍
-          </span>
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search bows, clips, gift sets…"
-            className="h-13 w-full rounded-full border-2 border-blush bg-white py-3.5 pl-13 pr-5 text-sm font-semibold text-ink shadow-card transition-shadow duration-300 placeholder:text-ink-soft hover:shadow-pop focus:border-pink focus:shadow-pop focus:outline-none"
-          />
-        </div>
-
-        <label className="flex items-center gap-2 text-sm font-bold text-ink-soft">
-          Sort by
-          <select
-            value={sort}
-            onChange={(e) => setSort(e.target.value as SortKey)}
-            className="h-11 cursor-pointer rounded-full border-2 border-blush bg-white px-4 font-display text-sm font-semibold text-pink-dark shadow-card transition-shadow hover:shadow-pop focus:border-pink focus:outline-none"
-          >
-            {sortOptions.map((o) => (
-              <option key={o.key} value={o.key}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </label>
+    <div className="flex flex-col gap-6">
+      {/* search */}
+      <div className="relative max-w-md">
+        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-soft">🔍</span>
+        <input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search bows..."
+          className="pixel-input w-full pl-9"
+        />
       </div>
 
-      {/* active collection pill */}
-      {tag && (
-        <div className="flex justify-center">
+      {/* category strip */}
+      <div className="no-scrollbar flex flex-wrap gap-1.5">
+        <button
+          onClick={() => { setActive(""); setTag(""); }}
+          className={`category-pill ${!active && !tag ? "bg-blush text-bg border-blush-soft" : ""}`}
+        >
+          ALL ✦
+        </button>
+        {categories.map((cat) => (
           <button
-            onClick={() => setTag("")}
-            className="shine-hover squish flex items-center gap-2 rounded-full bg-grad-gold px-5 py-2.5 font-display text-sm font-semibold text-white shadow-pop"
+            key={cat.name}
+            onClick={() => { setActive(active === cat.name ? "" : cat.name); setTag(""); }}
+            className={`category-pill ${active === cat.name ? "bg-blush text-bg border-blush-soft" : ""}`}
           >
-            Collection: {tag} <span aria-hidden>✕</span>
+            {cat.emoji} {cat.name.toUpperCase()}
+          </button>
+        ))}
+      </div>
+
+      {/* collection tag */}
+      {tag && (
+        <div className="flex items-center gap-2">
+          <span className="border-2 border-gold bg-gold/20 px-2 py-0.5 text-[9px] font-bold text-gold">
+            COLLECTION: {tag.toUpperCase()}
+          </span>
+          <button onClick={() => setTag("")} className="text-xs text-ink-soft hover:text-blush">
+            ✕ CLEAR
           </button>
         </div>
       )}
 
-      {/* category strip (Miniso-style) */}
-      <div className="no-scrollbar -mx-4 flex snap-x items-center gap-2.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0">
-        {chips.map((chip) => {
-          const selected = active === chip;
-          return (
-            <button
-              key={chip}
-              onClick={() => setActive(chip)}
-              className={`shine-hover squish flex shrink-0 snap-start items-center gap-1.5 rounded-full px-5 py-2.5 font-display text-sm font-semibold transition-colors ${
-                selected
-                  ? "bg-grad-button text-white shadow-pop"
-                  : "border border-blush bg-white text-pink-dark hover:bg-blush/30"
-              }`}
-            >
-              <span>{chipEmoji[chip]}</span>
-              {chip}
-            </button>
-          );
-        })}
+      {/* sort + count */}
+      <div className="flex items-center justify-between">
+        <span className="text-[10px] font-bold uppercase tracking-widest text-ink-soft" style={{ fontFamily: "var(--font-display)" }}>
+          SHOWING {count} OF {products.length} CUTIES
+        </span>
+        <select
+          value={sort}
+          onChange={(e) => setSort(e.target.value)}
+          className="pixel-input py-1.5 pr-6 text-sm"
+        >
+          {sortOptions.map((opt) => (
+            <option key={opt.value} value={opt.value}>{opt.label}</option>
+          ))}
+        </select>
       </div>
 
-      {/* results meta */}
-      <p className="text-center text-sm font-bold text-ink-soft">
-        {filtered.length === 0
-          ? "No cuties match right now"
-          : `Showing ${filtered.length} of ${products.length} cuties ${filtered.length < products.length ? "✨" : "🎀"}`}
-      </p>
-
-      {/* results */}
-      {filtered.length > 0 ? (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {filtered.map((product, i) => (
-            <ProductCard key={product.id} product={product} index={i} />
+      {/* grid */}
+      {count > 0 ? (
+        <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+          {filtered.map((p, i) => (
+            <ProductCard key={p.id} product={p} index={i} />
           ))}
         </div>
       ) : (
-        <div className="flex flex-col items-center gap-4 py-20 text-center">
-          <span className="animate-float text-6xl">🫧</span>
-          <h3 className="font-display text-2xl font-semibold text-pink-deep">
-            Oopsie, no bows found
-          </h3>
-          <p className="text-ink-soft">Try a different word or clear the filters.</p>
+        <div className="flex flex-col items-center gap-4 py-16 text-center">
+          <span className="text-5xl">🔍</span>
+          <p className="font-display text-sm text-ink">NO BOWS FOUND</p>
           <button
-            onClick={() => {
-              setQuery("");
-              setActive("All");
-              setTag("");
-            }}
-            className="btn-pop mt-2 rounded-full bg-grad-button px-6 py-3 font-bold text-white shadow-pop"
+            onClick={() => { setQuery(""); setActive(""); setTag(""); }}
+            className="pixel-btn bg-blush border-blush-soft text-bg"
           >
-            Clear filters ✨
+            CLEAR FILTERS
           </button>
         </div>
       )}

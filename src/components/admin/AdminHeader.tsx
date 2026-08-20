@@ -10,10 +10,10 @@ export default function AdminHeader({ title, subtitle, actions }: AdminHeaderPro
   return (
     <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-blush bg-white/80 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-pink-dark shadow-sticker">
-          🎀 Mini Bow HQ
+        <span className="inline-flex items-center gap-1.5 border-2 border-blush bg-card px-3 py-1 text-[8px] font-bold uppercase tracking-widest text-blush">
+          ▶ MINI BOW HQ
         </span>
-        <h1 className="mt-3 font-display text-3xl font-semibold text-pink-deep sm:text-4xl">
+        <h1 className="mt-3 font-display text-xl leading-relaxed text-ink sm:text-2xl">
           {title}
         </h1>
         {subtitle && <p className="mt-2 max-w-lg text-sm text-ink-soft">{subtitle}</p>}

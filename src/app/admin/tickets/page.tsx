@@ -36,11 +36,11 @@ export default async function AdminTicketsPage() {
       />
 
       {!conn && (
-        <div className="dashed-card mb-8 rounded-3xl bg-white/70 p-6 text-sm text-ink">
-          <p className="font-display text-base font-semibold text-pink-deep">💾 Database not connected</p>
+        <div className="dashed-card mb-8 border-2 border-secondary bg-card p-6 text-sm text-ink">
+          <p className="font-display text-[11px] font-semibold text-blush">💾 Database not connected</p>
           <p className="mt-1">
-            Add <code className="rounded bg-blush/40 px-1.5 py-0.5 text-pink-deep">MONGODB_URI</code> to{" "}
-            <code className="rounded bg-blush/40 px-1.5 py-0.5 text-pink-deep">.env.local</code> to manage tickets.
+            Add <code className="rounded-none border border-blush bg-blush/20 px-1.5 py-0.5 text-blush">MONGODB_URI</code> to{" "}
+            <code className="rounded-none border border-blush bg-blush/20 px-1.5 py-0.5 text-blush">.env.local</code> to manage tickets.
           </p>
         </div>
       )}

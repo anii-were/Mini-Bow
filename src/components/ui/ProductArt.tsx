@@ -7,9 +7,9 @@ interface ProductArtProps {
 }
 
 const emojiSizes = {
-  sm: "text-6xl",
-  md: "text-7xl sm:text-8xl",
-  lg: "text-8xl sm:text-9xl",
+  sm: "text-5xl",
+  md: "text-6xl sm:text-7xl",
+  lg: "text-7xl sm:text-8xl",
 };
 
 const blobSizes = {
@@ -18,11 +18,6 @@ const blobSizes = {
   lg: "w-44 h-44 sm:w-56 sm:h-56",
 };
 
-/**
- * CSS-drawn placeholder art so the store looks finished before
- * real product photos are dropped in. Pass `image` to use a real
- * product photo instead. Swap for <Image> later.
- */
 export default function ProductArt({
   emoji,
   gradient,
@@ -33,55 +28,43 @@ export default function ProductArt({
   return (
     <div
       className={`relative flex items-center justify-center overflow-hidden ${className}`}
-      style={{ background: gradient }}
+      style={{ background: gradient || "var(--color-cream)" }}
     >
       {image ? (
         <>
-          {/* real product photo */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={image} alt="" className="h-full w-full object-cover" />
-          {/* soft sheen */}
-          <div className="pointer-events-none absolute -top-1/4 left-1/4 h-1/2 w-1/2 rounded-full bg-white/40 blur-2xl" />
-          {/* cute sparkles */}
-          <span className="animate-twinkle absolute left-[12%] top-[14%] text-xl text-white drop-shadow" style={{ animationDelay: "0.4s" }}>
-            ✦
-          </span>
-          <span className="animate-twinkle absolute bottom-[16%] right-[14%] text-sm text-white drop-shadow" style={{ animationDelay: "1.2s" }}>
-            ✧
-          </span>
-          <span className="animate-twinkle absolute right-[10%] top-[22%] text-lg text-white drop-shadow" style={{ animationDelay: "0.8s" }}>
-            ✨
-          </span>
-          {/* bottom ribbon flourish */}
-          <div className="absolute inset-x-0 bottom-0 h-3 bg-gradient-to-t from-black/10 to-transparent" />
+          <img
+            src={image}
+            alt=""
+            className="h-full w-full object-cover"
+            style={{ imageRendering: "auto" }}
+          />
+          {/* pixel scanline overlay */}
+          <div className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(0deg,transparent_0px,transparent_2px,rgba(0,0,0,0.04)_2px,rgba(0,0,0,0.04)_4px)]" />
+          {/* pixel corner markers */}
+          <div className="absolute left-2 top-2 h-2 w-2 bg-gold" />
+          <div className="absolute right-2 top-2 h-2 w-2 bg-gold" />
+          <div className="absolute bottom-2 left-2 h-2 w-2 bg-gold" />
+          <div className="absolute bottom-2 right-2 h-2 w-2 bg-gold" />
         </>
       ) : (
         <>
-          {/* soft sheen */}
-          <div className="pointer-events-none absolute -top-1/4 left-1/4 h-1/2 w-1/2 rounded-full bg-white/50 blur-2xl" />
-          {/* blob pedestal */}
+          {/* pixel pedestal */}
           <div
-            className={`relative flex items-center justify-center rounded-full bg-white/45 backdrop-blur-sm shadow-sticker ${blobSizes[size]}`}
+            className={`relative flex items-center justify-center border-3 border-blush bg-card/80 ${blobSizes[size]}`}
           >
             <span
               className={`animate-float select-none ${emojiSizes[size]}`}
-              style={{ "--tilt": "-3deg" } as React.CSSProperties}
+              style={{ "--tilt": "0deg" } as React.CSSProperties}
             >
               {emoji}
             </span>
           </div>
-          {/* cute sparkles */}
-          <span className="animate-twinkle absolute left-[12%] top-[14%] text-xl" style={{ animationDelay: "0.4s" }}>
-            ✦
-          </span>
-          <span className="animate-twinkle absolute bottom-[16%] right-[14%] text-sm" style={{ animationDelay: "1.2s" }}>
-            ✧
-          </span>
-          <span className="animate-twinkle absolute right-[10%] top-[22%] text-lg" style={{ animationDelay: "0.8s" }}>
-            ✨
-          </span>
-          {/* bottom ribbon flourish */}
-          <div className="absolute inset-x-0 bottom-0 h-3 bg-gradient-to-t from-black/10 to-transparent" />
+          {/* pixel corner markers */}
+          <div className="absolute left-2 top-2 h-1.5 w-1.5 bg-gold" />
+          <div className="absolute right-2 top-2 h-1.5 w-1.5 bg-gold" />
+          <div className="absolute bottom-2 left-2 h-1.5 w-1.5 bg-gold" />
+          <div className="absolute bottom-2 right-2 h-1.5 w-1.5 bg-gold" />
         </>
       )}
     </div>

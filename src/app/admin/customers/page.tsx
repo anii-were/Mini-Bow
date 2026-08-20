@@ -31,55 +31,55 @@ export default async function AdminCustomersPage() {
       />
 
       {!conn && (
-        <div className="dashed-card mb-8 rounded-3xl bg-white/70 p-6 text-sm text-ink">
-          <p className="font-display text-base font-semibold text-pink-deep">💾 Database not connected</p>
+        <div className="dashed-card mb-8 border-2 border-secondary bg-card p-6 text-sm text-ink">
+          <p className="font-display text-[11px] font-semibold text-blush">💾 Database not connected</p>
           <p className="mt-1">
-            Add <code className="rounded bg-blush/40 px-1.5 py-0.5 text-pink-deep">MONGODB_URI</code> to{" "}
-            <code className="rounded bg-blush/40 px-1.5 py-0.5 text-pink-deep">.env.local</code> to see customers.
+            Add <code className="rounded-none border border-blush bg-blush/20 px-1.5 py-0.5 text-blush">MONGODB_URI</code> to{" "}
+            <code className="rounded-none border border-blush bg-blush/20 px-1.5 py-0.5 text-blush">.env.local</code> to see customers.
           </p>
         </div>
       )}
 
       {conn && (
         <div className="mb-8 flex flex-wrap gap-4">
-          <div className="rounded-[24px] border border-blush/40 bg-card px-6 py-4 shadow-card">
-            <p className="font-display text-3xl font-semibold text-pink-deep">{customers.length}</p>
-            <p className="text-xs font-bold uppercase tracking-widest text-ink-soft">Total customers</p>
+          <div className="border-2 border-secondary bg-card px-6 py-4">
+            <p className="font-display text-[13px] font-semibold text-blush">{customers.length}</p>
+            <p className="text-[9px] font-bold uppercase tracking-widest text-ink-soft">Total customers</p>
           </div>
-          <div className="rounded-[24px] border border-blush/40 bg-card px-6 py-4 shadow-card">
-            <p className="font-display text-3xl font-semibold text-gold">{passportHolders}</p>
-            <p className="text-xs font-bold uppercase tracking-widest text-ink-soft">Passport holders</p>
+          <div className="border-2 border-secondary bg-card px-6 py-4">
+            <p className="font-display text-[13px] font-semibold text-gold">{passportHolders}</p>
+            <p className="text-[9px] font-bold uppercase tracking-widest text-ink-soft">Passport holders</p>
           </div>
         </div>
       )}
 
       {conn && customers.length === 0 && (
-        <div className="dashed-card rounded-3xl bg-white/70 p-6 text-center">
-          <p className="font-display text-lg font-semibold text-pink-deep">No customers yet 🎀</p>
+        <div className="dashed-card border-2 border-secondary bg-card p-6 text-center">
+          <p className="font-display text-[11px] font-semibold text-blush">No customers yet 🎀</p>
           <p className="mt-1 text-sm text-ink-soft">Customers appear here after their first checkout.</p>
         </div>
       )}
 
       {customers.length > 0 && (
-        <div className="rounded-[28px] border border-blush/50 bg-card p-4 shadow-card sm:p-6">
+        <div className="border-2 border-secondary bg-card p-4 sm:p-6">
           <div className="mb-4 flex items-center justify-between px-1">
-            <h2 className="font-display text-xl font-semibold text-pink-deep">Passport holders</h2>
-            <span className="rounded-full border border-blush bg-white/70 px-3 py-1 text-xs font-bold text-ink-soft">
+            <h2 className="font-display text-[11px] font-semibold text-blush">Passport holders</h2>
+            <span className="border-2 border-secondary bg-card px-3 py-1 text-[9px] font-bold uppercase text-ink-soft">
               🛂 {customers.length} total
             </span>
           </div>
           <ul className="flex flex-col gap-3">
             {customers.map((c) => (
-              <li key={c.customerId} className="flex flex-wrap items-center gap-3 rounded-3xl border-2 border-blush/40 bg-white px-4 py-3">
+              <li key={c.customerId} className="flex flex-wrap items-center gap-3 border-2 border-secondary bg-card px-4 py-3">
                 <span
-                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-xl shadow-sticker ${
-                    c.passportActive ? "bg-grad-gold" : "bg-blush/40"
+                  className={`flex h-12 w-12 shrink-0 items-center justify-center border-2 border-secondary text-xl ${
+                    c.passportActive ? "bg-gold" : "bg-blush/40"
                   }`}
                 >
                   {c.passportActive ? "🛂" : "🫧"}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-display font-semibold text-pink-deep">{c.name}</p>
+                  <p className="truncate font-display text-[10px] font-semibold text-blush">{c.name}</p>
                   <p className="truncate text-xs font-semibold text-ink-soft">
                     {c.customerId} · {c.whatsapp} · {c.email}
                   </p>
@@ -90,7 +90,7 @@ export default async function AdminCustomersPage() {
                 </div>
                 <div className="flex flex-wrap gap-1">
                   {Array.from({ length: Math.min(c.stamps, 20) }).map((_, i) => (
-                    <span key={i} className="h-2.5 w-2.5 rounded-full bg-grad-gold shadow-sticker" />
+                    <span key={i} className="h-2.5 w-2.5 bg-gold" />
                   ))}
                 </div>
               </li>

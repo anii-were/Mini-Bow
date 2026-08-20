@@ -7,7 +7,7 @@ const stats = [
 
 export default function StatsBand() {
   return (
-    <section className="border-y-2 border-dashed border-blush/40 bg-white/80">
+    <section className="border-y-2 border-dashed border-blush/40 bg-bg">
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-10 px-4 py-12 sm:px-6 lg:grid-cols-4 lg:px-8">
         {stats.map((s, i) => (
           <div key={s.label} className="flex flex-col items-center gap-1 text-center">

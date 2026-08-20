@@ -15,23 +15,23 @@ const navLinks = [
 ];
 
 const tickerItems = [
-  "🎀 Free shipping over ₹999",
-  "✨ New cute drops weekly",
-  "💖 Handmade with love",
-  "🌟 Easy 7-day returns",
+  "FREE SHIPPING OVER RS.999",
+  "NEW DROPS WEEKLY",
+  "HANDMADE WITH LOVE",
+  "EASY 7-DAY RETURNS",
 ];
 
 const categories: { label: string; href: string }[] = [
-  { label: "✨ All", href: "/shop" },
-  { label: "🎀 Classic Bows", href: "/shop?cat=Classic+Bows" },
-  { label: "🎉 Party Bows", href: "/shop?cat=Party+Bows" },
-  { label: "🩷 Hair Clips", href: "/shop?cat=Hair+Clips" },
-  { label: "🎁 Gift Sets", href: "/shop?cat=Gift+Sets" },
-  { label: "🏷️ Stickers", href: "/shop?cat=Stickers" },
-  { label: "🔮 Mystery", href: "/shop?cat=Mystery" },
-  { label: "🥤 Mystery Cups", href: "/shop?cat=Mystery&tag=cup" },
-  { label: "🎨 Colour Scoops", href: "/shop?cat=Mystery&tag=colour" },
-  { label: "💌 Envelopes", href: "/shop?cat=Mystery&tag=envelope" },
+  { label: "ALL", href: "/shop" },
+  { label: "CLASSIC BOWS", href: "/shop?cat=Classic+Bows" },
+  { label: "PARTY BOWS", href: "/shop?cat=Party+Bows" },
+  { label: "HAIR CLIPS", href: "/shop?cat=Hair+Clips" },
+  { label: "GIFT SETS", href: "/shop?cat=Gift+Sets" },
+  { label: "STICKERS", href: "/shop?cat=Stickers" },
+  { label: "MYSTERY", href: "/shop?cat=Mystery" },
+  { label: "MYSTERY CUPS", href: "/shop?cat=Mystery&tag=cup" },
+  { label: "COLOUR SCOOPS", href: "/shop?cat=Mystery&tag=colour" },
+  { label: "ENVELOPES", href: "/shop?cat=Mystery&tag=envelope" },
 ];
 
 export default function Header() {
@@ -45,34 +45,35 @@ export default function Header() {
 
   return (
     <>
-      {/* announcement marquee */}
-      <div className="bg-grad-button-dark relative overflow-hidden py-2 text-white">
-        <div className="animate-marquee pause-on-hover flex w-max gap-10 whitespace-nowrap pr-10 text-xs font-bold uppercase tracking-widest">
+      {/* 8-bit ticker */}
+      <div className="bg-pink-dark overflow-hidden py-1.5 text-bg">
+        <div className="animate-marquee pause-on-hover flex w-max gap-8 whitespace-nowrap pr-8 text-[10px] font-bold uppercase tracking-widest" style={{ fontFamily: "var(--font-display)" }}>
           {ticker.map((item, i) => (
-            <span key={i} className="flex items-center gap-10">
-              {item} <span className="opacity-60">✦</span>
+            <span key={i} className="flex items-center gap-8">
+              {item} <span className="text-gold">★</span>
             </span>
           ))}
         </div>
       </div>
 
-      {/* sticky main header */}
-      <header className="sticky top-0 z-50 border-b border-blush/40 bg-cream/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      {/* sticky pixel header */}
+      <header className="sticky top-0 z-50 border-b-4 border-blush bg-cream">
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           {/* logo */}
-          <Link href="/" className="group flex items-center gap-2.5">
-            <span className="hover-wobble flex h-10 w-10 items-center justify-center overflow-hidden rounded-2xl shadow-sticker">
-              <Image
-                src="/logo.png"
-                alt="Mini Bow logo"
-                width={40}
-                height={40}
-                className="h-full w-full object-cover"
-                priority
-              />
-            </span>
-            <span className="font-display text-2xl font-semibold tracking-tight text-pink-deep">
-              Mini<span className="text-gold"> Bow</span>
+          <Link href="/" className="flex items-center gap-2.5 shrink-0">
+            <Image
+              src="/logo.png"
+              alt="Mini Bow"
+              width={36}
+              height={36}
+              className="border-2 border-blush"
+              priority
+            />
+            <span
+              className="hidden text-[11px] font-bold text-blush sm:block"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              MINI BOW
             </span>
           </Link>
 
@@ -84,74 +85,49 @@ export default function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`squish relative rounded-full px-4 py-2 text-sm font-bold transition-colors ${
+                  className={`squish px-3 py-2 text-[10px] font-bold uppercase tracking-wider transition-colors ${
                     active
-                      ? "animate-pop-in bg-blush/50 text-pink-deep"
-                      : "text-ink hover:bg-blush/25 hover:text-pink-deep"
+                      ? "bg-blush text-bg border-2 border-blush-soft"
+                      : "text-ink hover:bg-blush/20 border-2 border-transparent"
                   }`}
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
                   {link.label}
-                  {active && (
-                    <span className="absolute -bottom-0.5 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-gold" />
-                  )}
                 </Link>
               );
             })}
           </nav>
 
           {/* actions */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <Link
-              href="/shop"
-              aria-label="Search products"
-              className="squish flex h-10 w-10 items-center justify-center rounded-full text-lg text-pink-deep hover:bg-blush/40"
-            >
-              🔍
-            </Link>
+          <div className="flex items-center gap-1.5">
             <Link
               href="/wishlist"
-              aria-label="Wishlist"
-              className="squish relative hidden h-10 w-10 items-center justify-center rounded-full text-lg text-pink-deep hover:bg-blush/40 sm:flex"
+              className="squish relative flex h-9 w-9 items-center justify-center border-2 border-secondary bg-card text-ink hover:border-blush"
             >
-              💗
+              ♡
               {wishlistCount > 0 && (
-                <span
-                  key={wishlistCount}
-                  className="animate-pop-in absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-pink px-1 text-[11px] font-extrabold text-white shadow-sticker"
-                >
+                <span className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center bg-blush text-[8px] font-bold text-bg">
                   {wishlistCount}
                 </span>
               )}
             </Link>
             <Link
               href="/cart"
-              aria-label="Cart"
-              className="squish relative flex h-10 w-10 items-center justify-center rounded-full text-lg text-pink-deep hover:bg-blush/40"
+              className="squish relative flex h-9 w-9 items-center justify-center border-2 border-secondary bg-card text-ink hover:border-blush"
             >
-              🛍️
+              🛒
               {cartCount > 0 && (
-                <span
-                  key={cartCount}
-                  className="animate-pop-in absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-pink px-1 text-[11px] font-extrabold text-white shadow-sticker"
-                >
+                <span className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center bg-gold text-[8px] font-bold text-bg">
                   {cartCount}
                 </span>
               )}
             </Link>
-            <Link
-              href="/login"
-              aria-label="Account"
-              className="squish hidden h-10 w-10 items-center justify-center rounded-full text-lg text-pink-deep hover:bg-blush/40 md:flex"
-            >
-              🧸
-            </Link>
 
-            {/* mobile menu toggle */}
+            {/* mobile toggle */}
             <button
-              onClick={() => setOpen((o) => !o)}
+              onClick={() => setOpen(!open)}
+              className="squish flex h-9 w-9 items-center justify-center border-2 border-secondary bg-card text-ink md:hidden"
               aria-label="Toggle menu"
-              aria-expanded={open}
-              className="squish flex h-10 w-10 items-center justify-center rounded-full bg-blush/40 text-pink-deep md:hidden"
             >
               {open ? "✕" : "☰"}
             </button>
@@ -160,28 +136,27 @@ export default function Header() {
 
         {/* mobile menu */}
         {open && (
-          <nav className="border-t border-blush/40 bg-cream px-4 pb-4 pt-2 md:hidden">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="flex items-center justify-between rounded-2xl px-4 py-3 font-display text-lg font-semibold text-pink-deep transition-all duration-200 hover:translate-x-1 hover:bg-blush/30"
-              >
-                {link.label}
-                <span className="text-sm opacity-50">→</span>
-              </Link>
-            ))}
-            <p className="px-4 pb-1 pt-4 text-[11px] font-bold uppercase tracking-widest text-ink-soft">
-              Shop by category
-            </p>
-            <div className="flex flex-wrap gap-2 px-4 pb-2">
+          <div className="border-t-2 border-blush bg-cream p-4 md:hidden">
+            <nav className="flex flex-col gap-1">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-ink hover:bg-blush/20"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+            <div className="mt-3 flex flex-wrap gap-1.5">
               {categories.map((cat) => (
                 <Link
-                  key={cat.label}
+                  key={cat.href}
                   href={cat.href}
                   onClick={() => setOpen(false)}
-                  className="category-pill !px-3.5 !py-1.5 !text-xs"
+                  className="category-pill"
                 >
                   {cat.label}
                 </Link>
@@ -190,20 +165,20 @@ export default function Header() {
             <Link
               href="/login"
               onClick={() => setOpen(false)}
-              className="mt-2 flex items-center justify-center gap-2 rounded-full bg-grad-button py-3 font-bold text-white shadow-pop"
+              className="pixel-btn mt-3 w-full justify-center bg-blush border-blush-soft text-bg"
             >
-              🧸 Sign in / Join
+              SIGN IN
             </Link>
-          </nav>
+          </div>
         )}
       </header>
 
-      {/* category strip (Miniso-style) */}
-      <div className="relative z-40 border-b border-blush/40 bg-white/80 py-2.5 shadow-[0_6px_16px_-12px_rgba(184,107,137,0.4)]">
-        <div className="mx-auto max-w-7xl overflow-x-auto px-4 sm:px-6 lg:px-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <div className="flex w-max items-center gap-2.5">
+      {/* desktop category strip */}
+      <div className="hidden border-b-2 border-secondary bg-card/80 md:block">
+        <div className="mx-auto max-w-7xl">
+          <div className="no-scrollbar flex gap-2 overflow-x-auto px-4 py-2.5 sm:px-6 lg:px-8">
             {categories.map((cat) => (
-              <Link key={cat.label} href={cat.href} className="category-pill">
+              <Link key={cat.href} href={cat.href} className="category-pill">
                 {cat.label}
               </Link>
             ))}

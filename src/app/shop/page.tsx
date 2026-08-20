@@ -17,13 +17,13 @@ export default async function ShopPage(props: PageProps<"/shop">) {
   const products = await getProducts();
 
   return (
-    <div className="bg-grad-blush-soft">
+    <div className="bg-bg">
       <PageHero
         emoji="🛍️"
         eyebrow={`${products.length} cute designs & counting`}
         title={
           <>
-            Shop <span className="text-shimmer bg-gradient-to-r from-pink-dark via-pink to-gold bg-clip-text text-transparent">all the bows</span>
+            Shop <span className="text-shimmer text-gold">all the bows</span>
           </>
         }
         subtitle="Every piece is handmade with love and ships in adorable packaging."

@@ -78,7 +78,7 @@ const faqs = [
 
 export default function ContactPage() {
   return (
-    <div className="bg-grad-blush-soft">
+    <div className="bg-bg">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <Reveal>
           <SectionTitle
@@ -86,7 +86,7 @@ export default function ContactPage() {
             title={
               <>
                 We&apos;re one{" "}
-                <span className="text-shimmer bg-gradient-to-r from-pink-dark via-pink to-gold bg-clip-text text-transparent">
+                <span className="text-shimmer text-gold">
                   message
                 </span>{" "}
                 away 💗
@@ -104,14 +104,14 @@ export default function ContactPage() {
                 href={c.href}
                 target={c.href.startsWith("http") ? "_blank" : undefined}
                 rel="noreferrer"
-                className="group flex h-full flex-col gap-3 rounded-[28px] border border-blush/40 bg-card p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-pink/40 hover:bg-white hover:shadow-pop-lg"
+                className="group flex h-full flex-col gap-3 border-2 border-secondary bg-card p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-blush/40 hover:bg-card hover:shadow-pop-lg"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-grad-blush text-xl shadow-sticker transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                <span className="flex h-12 w-12 items-center justify-center bg-blush text-xl shadow-card transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
                   {c.emoji}
                 </span>
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-widest text-ink-soft">{c.label}</p>
-                  <p className="mt-0.5 font-display text-lg font-semibold text-pink-deep transition-colors group-hover:text-pink-dark">
+                  <p className="mt-0.5 font-display text-lg font-semibold text-blush transition-colors group-hover:text-blush">
                     {c.value}
                   </p>
                 </div>
@@ -136,12 +136,12 @@ export default function ContactPage() {
           <div className="mt-10 grid gap-4 sm:grid-cols-2">
             {faqs.map((f, i) => (
               <Reveal key={f.q} delay={(i % 2) * 90}>
-                <div className="flex h-full flex-col gap-2 rounded-[28px] border border-blush/40 bg-card p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-pop-lg">
+                <div className="flex h-full flex-col gap-2 border-2 border-secondary bg-card p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-pop-lg">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gold-soft text-lg shadow-sticker">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-gold/20 text-lg shadow-card">
                       {f.emoji}
                     </span>
-                    <h3 className="font-display text-lg font-semibold text-pink-deep">{f.q}</h3>
+                    <h3 className="font-display text-lg font-semibold text-blush">{f.q}</h3>
                   </div>
                   <p className="text-sm leading-relaxed text-ink-soft">{f.a}</p>
                 </div>

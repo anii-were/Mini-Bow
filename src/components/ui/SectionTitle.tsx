@@ -7,25 +7,18 @@ interface SectionTitleProps {
   align?: "center" | "left";
 }
 
-export default function SectionTitle({
-  eyebrow,
-  title,
-  subtitle,
-  align = "center",
-}: SectionTitleProps) {
-  const alignCls = align === "center" ? "text-center items-center" : "text-left items-start";
+export default function SectionTitle({ eyebrow, title, subtitle, align = "center" }: SectionTitleProps) {
+  const wrapper = align === "center" ? "text-center mx-auto" : "text-left";
   return (
-    <div className={`flex flex-col gap-4 ${alignCls}`}>
-      <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-blush bg-white/80 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-pink-dark shadow-sticker">
+    <div className={`${wrapper} max-w-2xl mb-8`}>
+      <span className="inline-flex items-center gap-2 border-2 border-blush bg-card px-3 py-1 text-[9px] font-bold uppercase tracking-widest text-blush">
         {eyebrow}
       </span>
-      <h2 className="font-display text-3xl font-semibold leading-tight text-pink-deep sm:text-4xl md:text-5xl">
+      <h2 className="mt-4 font-display text-xl leading-relaxed text-ink sm:text-2xl">
         {title}
       </h2>
       {subtitle && (
-        <p className={`max-w-xl text-base text-ink-soft sm:text-lg ${align === "center" ? "mx-auto" : ""}`}>
-          {subtitle}
-        </p>
+        <p className="mt-3 text-base text-ink-soft">{subtitle}</p>
       )}
     </div>
   );

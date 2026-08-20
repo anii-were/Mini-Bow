@@ -12,7 +12,7 @@ export default function Unboxings() {
         eyebrow="Mini Bow unboxings"
         title={
           <>
-            Unbox the <span className="text-shimmer bg-gradient-to-r from-pink-dark via-pink to-gold bg-clip-text text-transparent">Mini Bow</span>{" "}
+            Unbox the <span className="text-shimmer text-gold">Mini Bow</span>{" "}
             Magic ✨
           </>
         }
@@ -23,7 +23,7 @@ export default function Unboxings() {
         {UNBOXING_REELS.map((reel, i) => (
           <div
             key={reel.id}
-            className="group relative aspect-[9/16] overflow-hidden rounded-[28px] border border-blush/40 shadow-card transition-all duration-300 hover:-translate-y-2 hover:rotate-0 hover:shadow-pop-lg"
+            className="group relative aspect-[9/16] overflow-hidden border-2 border-secondary shadow-card transition-all duration-300 hover:-translate-y-2 hover:rotate-0 hover:shadow-pop-lg"
             style={{ background: reel.gradient }}
           >
             <span
@@ -33,7 +33,7 @@ export default function Unboxings() {
               ✦
             </span>
 
-            <span className="absolute left-3 top-3 z-10 rounded-full bg-black/35 px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-white backdrop-blur-sm">
+            <span className="absolute left-3 top-3 z-10 bg-black/50 px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-white backdrop-blur-sm">
               ▶ Reel
             </span>
 
@@ -66,7 +66,7 @@ export default function Unboxings() {
               </span>
               <Link
                 href={`/shop/${reel.productSlug}`}
-                className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-pink-dark shadow-sticker transition-all duration-300 group-hover:scale-105"
+                className="mt-3 inline-flex items-center gap-1.5 bg-card px-4 py-2 text-xs font-bold text-blush shadow-card transition-all duration-300 group-hover:scale-105"
               >
                 Shop what you see →
               </Link>
@@ -75,17 +75,17 @@ export default function Unboxings() {
         ))}
       </div>
 
-      <div className="relative mt-12 overflow-hidden rounded-[36px] border-2 border-dashed border-blush/50 bg-gradient-to-br from-blush-soft via-cream to-gold-soft/40 p-8 text-center shadow-card sm:p-12">
+      <div className="relative mt-12 overflow-hidden border-2 border-dashed border-blush/50 bg-cream p-8 text-center shadow-card sm:p-12">
         <span className="animate-twinkle absolute left-8 top-8 text-xl text-gold">✦</span>
-        <span className="animate-twinkle absolute bottom-8 right-10 text-lg text-pink-dark" style={{ animationDelay: "1s" }}>✧</span>
+        <span className="animate-twinkle absolute bottom-8 right-10 text-lg text-blush" style={{ animationDelay: "1s" }}>✧</span>
 
         <div className="relative flex flex-col items-center gap-4">
-          <h3 className="font-display text-2xl font-semibold text-pink-deep sm:text-3xl">
+          <h3 className="font-display text-2xl font-semibold text-blush sm:text-3xl">
             Want to be featured? 🎀
           </h3>
           <p className="max-w-xl text-ink">
-            Tag <b className="text-pink-dark">@mini_bow_love</b> in your unboxing reel and use{" "}
-            <b className="text-pink-dark">{UNBOXING_TAG}</b> for a chance to be featured on our
+            Tag <b className="text-blush">@mini_bow_love</b> in your unboxing reel and use{" "}
+            <b className="text-blush">{UNBOXING_TAG}</b> for a chance to be featured on our
             website!
           </p>
 
@@ -94,7 +94,7 @@ export default function Unboxings() {
               href={UNBOXING_INSTAGRAM}
               target="_blank"
               rel="noreferrer"
-              className="btn-pop shine-hover inline-flex items-center gap-2 rounded-full bg-grad-button px-7 py-3.5 font-display font-semibold tracking-wide text-white shadow-pop transition-all hover:shadow-pop-lg"
+              className="pixel-btn btn-pop shine-hover inline-flex items-center gap-2 bg-blush px-7 py-3.5 font-display font-semibold tracking-wide text-bg shadow-pop transition-all hover:shadow-pop-lg"
             >
               📸 Send on Instagram
             </a>
@@ -102,7 +102,7 @@ export default function Unboxings() {
               href={UNBOXING_WHATSAPP}
               target="_blank"
               rel="noreferrer"
-              className="btn-pop shine-hover inline-flex items-center gap-2 rounded-full bg-grad-gold px-7 py-3.5 font-display font-semibold tracking-wide text-white shadow-pop transition-all hover:shadow-pop-lg"
+              className="pixel-btn btn-pop shine-hover inline-flex items-center gap-2 bg-gold px-7 py-3.5 font-display font-semibold tracking-wide text-bg shadow-pop transition-all hover:shadow-pop-lg"
             >
               💬 Send on WhatsApp
             </a>

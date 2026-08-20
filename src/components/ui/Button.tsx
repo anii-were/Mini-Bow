@@ -5,23 +5,20 @@ type Variant = "primary" | "dark" | "gold" | "ghost" | "white";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "btn-pop shine-hover inline-flex items-center justify-center gap-2 rounded-full font-display font-semibold tracking-wide select-none cursor-pointer";
+  "pixel-btn select-none cursor-pointer";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-grad-button text-white shadow-pop hover:shadow-pop-lg",
-  dark: "bg-grad-button-dark text-white shadow-pop hover:shadow-pop-lg",
-  gold: "bg-grad-gold text-white shadow-pop hover:shadow-pop-lg",
-  ghost:
-    "bg-white/70 text-pink-dark border-2 border-blush backdrop-blur-sm hover:bg-white",
-  white:
-    "bg-white text-pink-dark shadow-pop hover:shadow-pop-lg",
+  primary: "bg-blush text-bg border-blush-soft shadow-pop hover:shadow-pop-lg",
+  dark: "bg-pink-dark text-white border-blush shadow-pop hover:shadow-pop-lg",
+  gold: "bg-gold text-bg border-[#ffee55] shadow-pop hover:shadow-pop-lg",
+  ghost: "bg-cream text-ink border-secondary hover:bg-card",
+  white: "bg-card text-ink border-blush shadow-pop hover:shadow-pop-lg",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "px-5 py-2.5 text-sm",
-  md: "px-7 py-3.5 text-base",
-  lg: "px-9 py-4 text-lg",
+  sm: "px-4 py-2 text-[9px]",
+  md: "px-6 py-3 text-[10px]",
+  lg: "px-8 py-3.5 text-[11px]",
 };
 
 interface CommonProps {

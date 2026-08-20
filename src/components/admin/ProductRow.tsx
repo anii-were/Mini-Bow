@@ -30,17 +30,17 @@ export default function ProductRow({ product }: { product: Product }) {
   }
 
   return (
-    <li className="flex flex-wrap items-center gap-3 rounded-3xl border-2 border-blush/40 bg-white px-4 py-3">
+    <li className="flex flex-wrap items-center gap-3 border-2 border-secondary bg-card px-4 py-3">
       <span
-        className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-3xl shadow-sticker"
+        className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-blush text-2xl"
         style={{ background: product.gradient }}
       >
         {product.emoji}
       </span>
 
       <div className="min-w-0 flex-1">
-        <p className="truncate font-display font-semibold text-pink-deep">{product.name}</p>
-        <p className="truncate text-xs font-semibold text-ink-soft">
+        <p className="truncate font-display text-[10px] text-ink">{product.name}</p>
+        <p className="truncate text-xs text-ink-soft">
           /shop/{product.slug} · {product.category}
           {product.badge ? ` · ${product.badge}` : ""}
         </p>
@@ -48,21 +48,21 @@ export default function ProductRow({ product }: { product: Product }) {
 
       <div className="flex items-center gap-4 text-sm font-bold text-ink">
         <span>{formatPrice(product.price)}</span>
-        <span className={product.featured ? "text-gold" : "text-blush"}>
-          {product.featured ? "★ featured" : "☆"}
+        <span className={product.featured ? "text-gold" : "text-ink-soft"}>
+          {product.featured ? "★ FEATURED" : "☆"}
         </span>
       </div>
 
-      <div className="flex gap-2">
-        <Button href={`/shop/${product.slug}`} variant="white" size="sm">View</Button>
-        <Button href={`/admin/${product.slug}/edit`} variant="ghost" size="sm">Edit</Button>
+      <div className="flex gap-1.5">
+        <Button href={`/shop/${product.slug}`} variant="white" size="sm">VIEW</Button>
+        <Button href={`/admin/${product.slug}/edit`} variant="ghost" size="sm">EDIT</Button>
         <button
           type="button"
           onClick={handleDelete}
           disabled={deleting}
-          className="squish rounded-full border-2 border-pink px-4 py-2 text-sm font-bold text-pink-dark transition-colors hover:bg-pink hover:text-white disabled:opacity-50"
+          className="pixel-btn bg-card border-blush text-blush hover:bg-blush hover:text-bg disabled:opacity-50"
         >
-          {deleting ? "…" : "Delete"}
+          {deleting ? "..." : "DEL"}
         </button>
       </div>
     </li>

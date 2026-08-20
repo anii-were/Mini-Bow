@@ -6,11 +6,9 @@ import Button from "@/components/ui/Button";
 import { categories } from "@/lib/categories";
 import type { Category, Product } from "@/lib/types";
 
-const inputCls =
-  "h-12 w-full rounded-full border-2 border-blush bg-white px-5 text-sm font-semibold text-ink placeholder:text-ink-soft focus:border-pink focus:outline-none";
-const areaCls =
-  "w-full rounded-3xl border-2 border-blush bg-white px-5 py-3.5 text-sm font-semibold text-ink placeholder:text-ink-soft focus:border-pink focus:outline-none";
-const labelCls = "mb-1.5 block font-display text-sm font-semibold text-pink-deep";
+const inputCls = "pixel-input w-full";
+const areaCls = "pixel-input w-full py-3.5";
+const labelCls = "mb-1.5 block font-display text-[10px] font-semibold text-ink-soft";
 
 const emptyDraft = {
   name: "",
@@ -130,7 +128,7 @@ export default function ProductForm({ slug }: { slug?: string }) {
 
   if (isEdit && status === "loading") {
     return (
-      <div className="dashed-card animate-pulse rounded-3xl bg-white/70 p-10 text-center font-display text-lg font-semibold text-pink-deep">
+      <div className="dashed-card animate-pulse border-2 border-secondary bg-card p-10 text-center font-display text-[11px] font-semibold text-blush">
         Loading product… 🎀
       </div>
     );
@@ -138,8 +136,8 @@ export default function ProductForm({ slug }: { slug?: string }) {
 
   if (isEdit && status === "error") {
     return (
-      <div className="dashed-card rounded-3xl bg-white/70 p-10 text-center">
-        <p className="font-display text-lg font-semibold text-pink-deep">Could not load this product 😢</p>
+      <div className="dashed-card border-2 border-secondary bg-card p-10 text-center">
+        <p className="font-display text-[11px] font-semibold text-blush">Could not load this product 😢</p>
         <p className="mt-1 text-sm text-ink-soft">{notice}</p>
         <div className="mt-5 flex justify-center">
           <Button href="/admin" variant="ghost">Back to dashboard</Button>
@@ -149,15 +147,15 @@ export default function ProductForm({ slug }: { slug?: string }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-8 rounded-[32px] border border-blush/50 bg-grad-card p-6 shadow-pop-lg sm:p-8">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-8 border-2 border-secondary bg-card p-6 sm:p-8">
       {notice && (
-        <p className="rounded-2xl border-2 border-pink/40 bg-blush-soft px-4 py-3 text-sm font-semibold text-pink-dark">
+        <p className="border-2 border-blush bg-blush/10 px-4 py-3 text-sm font-semibold text-blush">
           {notice}
         </p>
       )}
 
       <section className="flex flex-col gap-5">
-        <h2 className="font-display text-2xl font-semibold text-pink-deep">Basics</h2>
+        <h2 className="font-display text-[11px] font-semibold text-ink">Basics</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="sm:col-span-2">
             <span className={labelCls}>Name *</span>
@@ -187,7 +185,7 @@ export default function ProductForm({ slug }: { slug?: string }) {
       </section>
 
       <section className="flex flex-col gap-5">
-        <h2 className="font-display text-2xl font-semibold text-pink-deep">Pricing</h2>
+        <h2 className="font-display text-[11px] font-semibold text-ink">Pricing</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <label>
             <span className={labelCls}>Price (₹) *</span>
@@ -214,10 +212,10 @@ export default function ProductForm({ slug }: { slug?: string }) {
       </section>
 
       <section className="flex flex-col gap-5">
-        <h2 className="font-display text-2xl font-semibold text-pink-deep">Looks</h2>
+        <h2 className="font-display text-[11px] font-semibold text-ink">Looks</h2>
         <div className="flex items-center gap-6">
           <span
-            className="flex h-24 w-24 shrink-0 items-center justify-center rounded-[28px] text-5xl shadow-pop"
+            className="flex h-24 w-24 shrink-0 items-center justify-center border-2 border-secondary text-5xl"
             style={{ background: draft.gradient || "linear-gradient(135deg, #ffe4ee 0%, #f8c8dc 100%)" }}
           >
             {draft.emoji || "🎀"}
@@ -237,7 +235,7 @@ export default function ProductForm({ slug }: { slug?: string }) {
       </section>
 
       <section className="flex flex-col gap-5">
-        <h2 className="font-display text-2xl font-semibold text-pink-deep">Reviews & flags</h2>
+        <h2 className="font-display text-[11px] font-semibold text-ink">Reviews & flags</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <label>
             <span className={labelCls}>Rating (0–5)</span>
@@ -253,13 +251,13 @@ export default function ProductForm({ slug }: { slug?: string }) {
             type="checkbox"
             checked={draft.featured}
             onChange={(e) => set("featured", e.target.checked)}
-            className="h-5 w-5 accent-pink-dark"
+            className="h-5 w-5 accent-blush"
           />
-          <span className="font-display font-semibold text-pink-deep">Feature on the homepage</span>
+          <span className="font-display text-[10px] font-semibold text-blush">Feature on the homepage</span>
         </label>
       </section>
 
-      <div className="flex flex-wrap gap-4 border-t-2 border-dashed border-blush/60 pt-6">
+      <div className="flex flex-wrap gap-4 border-t-2 border-dashed border-secondary pt-6">
         <Button type="submit" variant={isEdit ? "dark" : "primary"} disabled={status === "loading"}>
           {status === "loading" ? "Saving…" : isEdit ? "Save changes" : "Create product"}
         </Button>

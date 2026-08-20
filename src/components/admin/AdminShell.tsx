@@ -11,34 +11,36 @@ interface AdminShellProps {
 }
 
 const navItems = [
-  { href: "/admin", label: "Dashboard", emoji: "🎀", exact: true },
-  { href: "/admin/orders", label: "Orders", emoji: "📦", exact: false },
-  { href: "/admin/customers", label: "Customers", emoji: "🛂", exact: false },
-  { href: "/admin/tickets", label: "Golden tickets", emoji: "⭐", exact: false },
-  { href: "/admin/payments", label: "Payments", emoji: "💳", exact: false },
+  { href: "/admin", label: "DASHBOARD", emoji: "▶", exact: true },
+  { href: "/admin/orders", label: "ORDERS", emoji: "📦", exact: false },
+  { href: "/admin/customers", label: "CUSTOMERS", emoji: "🛂", exact: false },
+  { href: "/admin/tickets", label: "TICKETS", emoji: "★", exact: false },
+  { href: "/admin/payments", label: "PAYMENTS", emoji: "💳", exact: false },
 ];
 
 export default function AdminShell({ children, authEnabled }: AdminShellProps) {
   const pathname = usePathname();
 
   return (
-    <div className="min-h-screen bg-grad-blush-soft">
+    <div className="min-h-screen bg-bg">
       {/* top bar */}
-      <div className="sticky top-0 z-40 border-b-2 border-dashed border-blush/50 bg-white/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-          <Link href="/admin" className="flex items-center gap-2.5">
-            <span className="animate-wiggle inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-grad-blush text-xl shadow-sticker">
-              🎀
+      <div className="sticky top-0 z-40 border-b-4 border-blush bg-cream">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8">
+          <Link href="/admin" className="flex items-center gap-2.5 shrink-0">
+            <span className="flex h-8 w-8 items-center justify-center border-2 border-blush bg-card text-lg">
+              ▶
             </span>
             <span className="flex flex-col leading-tight">
-              <span className="font-display text-base font-semibold text-pink-deep">Mini Bow HQ</span>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-ink-soft">
-                Admin studio
+              <span className="text-[9px] font-bold text-blush" style={{ fontFamily: "var(--font-display)" }}>
+                MINI BOW HQ
+              </span>
+              <span className="text-[8px] font-bold uppercase tracking-widest text-ink-soft">
+                ADMIN STUDIO
               </span>
             </span>
           </Link>
 
-          <nav className="no-scrollbar -mx-2 flex items-center gap-1.5 overflow-x-auto px-2">
+          <nav className="no-scrollbar -mx-2 flex items-center gap-1 overflow-x-auto px-2">
             {navItems.map((item) => {
               const active = item.exact
                 ? pathname === item.href
@@ -47,11 +49,12 @@ export default function AdminShell({ children, authEnabled }: AdminShellProps) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`shine-hover squish flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 font-display text-sm font-semibold transition-colors ${
+                  className={`squish flex shrink-0 items-center gap-1.5 border-2 px-3 py-1.5 text-[9px] font-bold ${
                     active
-                      ? "bg-grad-button text-white shadow-pop"
-                      : "border border-blush bg-white text-pink-dark hover:bg-blush/30"
+                      ? "border-blush-soft bg-blush text-bg"
+                      : "border-secondary bg-card text-ink hover:border-blush"
                   }`}
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
                   <span>{item.emoji}</span>
                   <span className="hidden sm:inline">{item.label}</span>
@@ -63,9 +66,9 @@ export default function AdminShell({ children, authEnabled }: AdminShellProps) {
           <div className="flex shrink-0 items-center gap-2">
             <Link
               href="/admin/new"
-              className="btn-pop shine-hover hidden items-center gap-1.5 rounded-full bg-grad-gold px-4 py-2 font-display text-sm font-semibold text-white shadow-pop sm:inline-flex"
+              className="pixel-btn hidden bg-gold border-[#ffee55] text-bg sm:inline-flex"
             >
-              + New
+              + NEW
             </Link>
             <SignOutButton enabled={authEnabled} />
           </div>

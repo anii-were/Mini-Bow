@@ -11,9 +11,8 @@ import {
 } from "@/lib/payments";
 import { useStore } from "@/lib/store";
 
-const inputCls =
-  "h-12 w-full rounded-full border-2 border-blush bg-white px-5 text-sm font-semibold text-ink placeholder:text-ink-soft focus:border-pink focus:outline-none";
-const labelCls = "mb-1.5 block font-display text-sm font-semibold text-pink-deep";
+const inputCls = "pixel-input w-full";
+const labelCls = "mb-1.5 block font-display text-[10px] font-semibold text-ink-soft";
 
 export default function PaymentSettingsForm() {
   const { pushToast } = useStore();
@@ -105,7 +104,7 @@ export default function PaymentSettingsForm() {
 
   if (loading) {
     return (
-      <div className="dashed-card animate-pulse rounded-3xl bg-white/70 p-10 text-center font-display text-lg font-semibold text-pink-deep">
+      <div className="dashed-card animate-pulse border-2 border-secondary bg-card p-10 text-center font-display text-[11px] font-semibold text-blush">
         Loading payment settings… 💳
       </div>
     );
@@ -113,8 +112,8 @@ export default function PaymentSettingsForm() {
 
   if (!settings) {
     return (
-      <div className="dashed-card rounded-3xl bg-white/70 p-10 text-center">
-        <p className="font-display text-lg font-semibold text-pink-deep">Could not load settings 😢</p>
+      <div className="dashed-card border-2 border-secondary bg-card p-10 text-center">
+        <p className="font-display text-[11px] font-semibold text-blush">Could not load settings 😢</p>
         <p className="mt-1 text-sm text-ink-soft">{notice}</p>
       </div>
     );
@@ -123,17 +122,17 @@ export default function PaymentSettingsForm() {
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-8">
       {notice && (
-        <p className="rounded-2xl border-2 border-pink/40 bg-blush-soft px-4 py-3 text-sm font-semibold text-pink-dark">
+        <p className="border-2 border-blush bg-blush/10 px-4 py-3 text-sm font-semibold text-blush">
           {notice}
         </p>
       )}
 
-      <div className="dashed-card rounded-3xl bg-white/70 p-6 text-sm text-ink">
-        <p className="font-display text-base font-semibold text-pink-deep">⚙️ Payment gateways</p>
+      <div className="dashed-card border-2 border-secondary bg-card p-6 text-sm text-ink">
+        <p className="font-display text-[11px] font-semibold text-blush">⚙️ Payment gateways</p>
         <p className="mt-1.5 text-ink-soft">
           Toggle a gateway to make it available at checkout, paste your API keys from the provider dashboard, and pick a
           default. Keys are stored locally in{" "}
-          <code className="rounded bg-blush/40 px-1.5 py-0.5 text-pink-deep">data/payment-settings.json</code> — masked
+          <code className="rounded-none border border-blush bg-blush/20 px-1.5 py-0.5 text-blush">data/payment-settings.json</code> — masked
           in this panel, never shown to customers.
         </p>
       </div>
@@ -142,13 +141,13 @@ export default function PaymentSettingsForm() {
         {gatewayMeta.map((gw) => (
           <section
             key={gw.id}
-            className={`flex flex-col gap-5 rounded-[32px] border bg-grad-card p-6 shadow-pop-lg transition-all sm:p-7 ${
-              gw.cfg?.enabled ? "border-gold/60" : "border-blush/50 opacity-95"
+            className={`flex flex-col gap-5 border-2 bg-card p-6 transition-all sm:p-7 ${
+              gw.cfg?.enabled ? "border-gold" : "border-secondary opacity-95"
             }`}
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 className="flex items-center gap-2 font-display text-xl font-semibold text-pink-deep">
+                <h2 className="flex items-center gap-2 font-display text-[11px] font-semibold text-blush">
                   <span className="text-2xl">{gw.emoji}</span> {gw.name}
                 </h2>
                 <p className="mt-1 text-xs font-semibold text-ink-soft">{gw.blurb}</p>
@@ -156,13 +155,13 @@ export default function PaymentSettingsForm() {
               <button
                 type="button"
                 onClick={() => setGateway(gw.id, "enabled", !gw.cfg?.enabled)}
-                className={`relative h-8 w-14 shrink-0 rounded-full transition-colors ${
-                  gw.cfg?.enabled ? "bg-grad-gold" : "bg-blush/60"
+                className={`relative h-8 w-14 shrink-0 transition-colors ${
+                  gw.cfg?.enabled ? "bg-gold" : "bg-blush/60"
                 }`}
                 aria-label={`Toggle ${gw.name}`}
               >
                 <span
-                  className={`absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-all ${
+                  className={`absolute top-1 h-6 w-6 bg-white transition-all ${
                     gw.cfg?.enabled ? "left-7" : "left-1"
                   }`}
                 />
@@ -170,16 +169,16 @@ export default function PaymentSettingsForm() {
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-widest text-ink-soft">Mode</span>
+              <span className="text-[9px] font-bold uppercase tracking-widest text-ink-soft">Mode</span>
               {(["test", "live"] as const).map((mode) => (
                 <button
                   key={mode}
                   type="button"
                   onClick={() => setGateway(gw.id, "mode", mode)}
-                  className={`rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition-all ${
+                  className={`border-2 px-4 py-1.5 text-[9px] font-bold uppercase tracking-wider transition-all ${
                     gw.cfg?.mode === mode
-                      ? "bg-pink-dark text-white shadow-sticker"
-                      : "bg-white/70 text-ink-soft hover:bg-white"
+                      ? "border-blush bg-blush text-bg"
+                      : "border-secondary bg-card text-ink-soft hover:bg-cream"
                   }`}
                 >
                   {mode}
@@ -192,7 +191,7 @@ export default function PaymentSettingsForm() {
                 <label key={field.key}>
                   <span className={labelCls}>
                     {field.label}
-                    {field.required && <span className="text-pink-dark"> *</span>}
+                    {field.required && <span className="text-blush"> *</span>}
                   </span>
                   <input
                     type={field.type}
@@ -212,8 +211,8 @@ export default function PaymentSettingsForm() {
         ))}
       </div>
 
-      <section className="flex flex-col gap-4 rounded-[32px] border border-blush/50 bg-grad-card p-6 shadow-pop-lg sm:p-7">
-        <h2 className="font-display text-2xl font-semibold text-pink-deep">Default payment method</h2>
+      <section className="flex flex-col gap-4 border-2 border-secondary bg-card p-6 sm:p-7">
+        <h2 className="font-display text-[11px] font-semibold text-ink">Default payment method</h2>
         <p className="-mt-2 text-xs font-semibold text-ink-soft">
           Pre-selected at checkout. Customers can still switch to another enabled method.
         </p>
@@ -233,7 +232,7 @@ export default function PaymentSettingsForm() {
         </select>
       </section>
 
-      <div className="flex flex-wrap gap-4 border-t-2 border-dashed border-blush/60 pt-6">
+      <div className="flex flex-wrap gap-4 border-t-2 border-dashed border-secondary pt-6">
         <Button type="submit" variant="gold" disabled={saving}>
           {saving ? "Saving…" : "Save payment settings"}
         </Button>

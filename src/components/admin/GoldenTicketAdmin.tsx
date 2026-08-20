@@ -70,24 +70,24 @@ export default function GoldenTicketAdmin({
       {/* stats */}
       <div className="grid gap-4 sm:grid-cols-3">
         {[
-          { label: "Total", value: stats.total, emoji: "🎟️", cls: "bg-grad-blush" },
-          { label: "Valid", value: stats.valid, emoji: "✅", cls: "bg-grad-mint" },
-          { label: "Redeemed", value: stats.redeemed, emoji: "🏆", cls: "bg-grad-gold" },
+          { label: "Total", value: stats.total, emoji: "🎟️", cls: "border-blush bg-blush/20" },
+          { label: "Valid", value: stats.valid, emoji: "✅", cls: "border-[#55ff99] bg-[#55ff99]/20" },
+          { label: "Redeemed", value: stats.redeemed, emoji: "🏆", cls: "border-gold bg-gold/20" },
         ].map((s) => (
-          <div key={s.label} className="rounded-[24px] border border-blush/40 bg-card p-5 shadow-card">
-            <div className={`flex h-11 w-11 items-center justify-center rounded-2xl text-xl shadow-sticker ${s.cls}`}>
+          <div key={s.label} className="border-2 border-secondary bg-card p-5">
+            <div className={`flex h-8 w-8 items-center justify-center border-2 text-xl ${s.cls}`}>
               {s.emoji}
             </div>
-            <p className="mt-3 font-display text-3xl font-semibold text-pink-deep">{s.value}</p>
-            <p className="text-xs font-bold uppercase tracking-widest text-ink-soft">{s.label}</p>
+            <p className="mt-3 font-display text-[13px] font-semibold text-blush">{s.value}</p>
+            <p className="text-[9px] font-bold uppercase tracking-widest text-ink-soft">{s.label}</p>
           </div>
         ))}
       </div>
 
       {/* generate + redeem */}
       <div className="grid gap-6 lg:grid-cols-2">
-        <form onSubmit={generate} className="rounded-[28px] border border-blush/40 bg-card p-6 shadow-card">
-          <h2 className="font-display text-xl font-semibold text-pink-deep">Generate tickets ⭐</h2>
+        <form onSubmit={generate} className="border-2 border-secondary bg-card p-6">
+          <h2 className="font-display text-[11px] font-semibold text-blush">Generate tickets ⭐</h2>
           <p className="mt-1 text-xs font-semibold text-ink-soft">
             Create Golden Tickets to hide in customer orders.
           </p>
@@ -98,26 +98,26 @@ export default function GoldenTicketAdmin({
               max={100}
               value={count}
               onChange={(e) => setCount(e.target.value)}
-              className="h-12 w-full rounded-full border-2 border-blush bg-white px-5 text-sm font-semibold text-ink focus:border-pink focus:outline-none sm:w-28"
+              className="pixel-input h-12 w-full sm:w-28"
             />
             <input
               value={prize}
               onChange={(e) => setPrize(e.target.value)}
               placeholder="Prize (optional)"
-              className="h-12 flex-1 rounded-full border-2 border-blush bg-white px-5 text-sm font-semibold text-ink placeholder:text-ink-soft focus:border-pink focus:outline-none"
+              className="pixel-input h-12 flex-1"
             />
           </div>
           <button
             type="submit"
             disabled={busy}
-            className="btn-pop mt-4 w-full rounded-full bg-grad-gold px-6 py-3 font-display font-semibold text-white shadow-pop disabled:opacity-70"
+            className="pixel-btn mt-4 w-full"
           >
             {busy ? "Working… ⭐" : "Generate"}
           </button>
         </form>
 
-        <form onSubmit={redeem} className="rounded-[28px] border border-blush/40 bg-card p-6 shadow-card">
-          <h2 className="font-display text-xl font-semibold text-pink-deep">Redeem a ticket 🏆</h2>
+        <form onSubmit={redeem} className="border-2 border-secondary bg-card p-6">
+          <h2 className="font-display text-[11px] font-semibold text-blush">Redeem a ticket 🏆</h2>
           <p className="mt-1 text-xs font-semibold text-ink-soft">
             Mark a customer&apos;s Golden Ticket code as won.
           </p>
@@ -126,19 +126,19 @@ export default function GoldenTicketAdmin({
               value={redeemCode}
               onChange={(e) => setRedeemCode(e.target.value)}
               placeholder="MB-GT-001"
-              className="h-12 rounded-full border-2 border-blush bg-white px-5 text-sm font-semibold text-ink placeholder:text-ink-soft focus:border-pink focus:outline-none"
+              className="pixel-input h-12"
             />
             <input
               value={redeemPrize}
               onChange={(e) => setRedeemPrize(e.target.value)}
               placeholder="Prize (optional)"
-              className="h-12 rounded-full border-2 border-blush bg-white px-5 text-sm font-semibold text-ink placeholder:text-ink-soft focus:border-pink focus:outline-none"
+              className="pixel-input h-12"
             />
           </div>
           <button
             type="submit"
             disabled={busy}
-            className="btn-pop mt-4 w-full rounded-full bg-grad-button px-6 py-3 font-display font-semibold text-white shadow-pop disabled:opacity-70"
+            className="pixel-btn mt-4 w-full"
           >
             {busy ? "Working… 🏆" : "Redeem"}
           </button>
@@ -146,8 +146,8 @@ export default function GoldenTicketAdmin({
       </div>
 
       {/* list */}
-      <div className="rounded-[28px] border border-blush/50 bg-card p-4 shadow-card sm:p-6">
-        <h2 className="font-display text-xl font-semibold text-pink-deep">All tickets</h2>
+      <div className="border-2 border-secondary bg-cream p-4 sm:p-6">
+        <h2 className="font-display text-[11px] font-semibold text-blush">All tickets</h2>
         {tickets.length === 0 ? (
           <p className="mt-3 text-sm font-semibold text-ink-soft">No tickets yet — generate your first batch above.</p>
         ) : (
@@ -155,12 +155,12 @@ export default function GoldenTicketAdmin({
             {tickets.map((t) => (
               <li
                 key={t.code}
-                className={`flex flex-wrap items-center gap-3 rounded-2xl border-2 px-4 py-3 ${
-                  t.status === "valid" ? "border-gold/50 bg-gold-soft/25" : "border-blush/40 bg-blush/10"
+                className={`flex flex-wrap items-center gap-3 border-2 px-4 py-3 ${
+                  t.status === "valid" ? "border-gold bg-gold/10" : "border-secondary bg-card"
                 }`}
               >
-                <span className="font-display font-bold text-pink-deep">{t.code}</span>
-                <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold capitalize ${t.status === "valid" ? "bg-grad-gold text-white" : "bg-blush/50 text-pink-dark"}`}>
+                <span className="font-display text-[10px] font-bold text-blush">{t.code}</span>
+                <span className={`border-2 px-2 py-0.5 text-[9px] font-bold uppercase ${t.status === "valid" ? "border-gold bg-gold text-bg" : "border-secondary bg-card text-ink"}`}>
                   {t.status}
                 </span>
                 {t.prize && <span className="text-xs font-bold text-ink-soft">Prize: {t.prize}</span>}
